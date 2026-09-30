@@ -4,10 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proposal Tesis — DIWO × Tipografi × Font Object</title>
+  <title>Proposal Tesis — DIWO × Gotong Royong × Font Object</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0a0a%22/><text x=%2250%22 y=%2268%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2260%22 fill=%22%233b5eff%22 text-anchor=%22middle%22>FO</text></svg>">
   <meta name="description"
-    content="Presentasi proposal tesis: Penerapan Metode DIWO dalam Pendidikan Tipografi melalui Platform Font Object">
+    content="Presentasi proposal tesis: Metode DIWO dalam Perspektif Gotong Royong di Indonesia pada Penciptaan Aplikasi Font Kolaboratif">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -133,6 +133,36 @@
     #topnav .nav-links button:hover,
     #topnav .nav-links button.active {
       color: var(--white);
+    }
+
+    /* ═══════════════════════════════════════
+       LANGUAGE TOGGLE
+    ═══════════════════════════════════════ */
+    #langToggle {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 600;
+      background: var(--white-ghost);
+      border: 1px solid var(--border);
+      color: var(--white-dim);
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    #langToggle:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-ghost);
     }
 
     /* ═══════════════════════════════════════
@@ -292,7 +322,7 @@
 
     #s0 h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
       font-weight: 700;
       line-height: 1.0;
       letter-spacing: -0.04em;
@@ -314,6 +344,7 @@
     #s0 .meta-row {
       display: flex;
       gap: 40px;
+      flex-wrap: wrap;
     }
 
     #s0 .meta-item {
@@ -346,7 +377,7 @@
     }
 
     /* ═══════════════════════════════════════
-       SLIDE 1: LATAR BELAKANG + WEBAPP
+       SPLIT LAYOUT
     ═══════════════════════════════════════ */
     .split {
       display: grid;
@@ -355,7 +386,74 @@
       align-items: center;
     }
 
-    /* Webapp mock */
+    /* ═══════════════════════════════════════
+       PHOTO SLIDESHOW — for Slide 1 Arai
+    ═══════════════════════════════════════ */
+    .photo-slideshow {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .photo-slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      filter: grayscale(0.4) brightness(0.75);
+    }
+
+    .photo-slideshow img.on {
+      opacity: 1;
+    }
+
+    .photo-slideshow:hover img.on {
+      filter: grayscale(0) brightness(1);
+    }
+
+    .photo-slideshow-label {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      font-size: 0.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--white-muted);
+      z-index: 3;
+      background: rgba(10, 10, 10, 0.7);
+      padding: 4px 10px;
+    }
+
+    .photo-slideshow-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .photo-slideshow-dots span {
+      width: 8px;
+      height: 8px;
+      background: var(--white-muted);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .photo-slideshow-dots span.on {
+      background: var(--blue);
+    }
+
+    /* ═══════════════════════════════════════
+       Webapp mock
+    ═══════════════════════════════════════ */
     .app-frame {
       background: transparent;
       border: none;
@@ -411,22 +509,9 @@
       height: 1px;
     }
 
-    .g-asc {
-      top: 16%;
-      background: var(--blue);
-      opacity: 0.2;
-    }
-
-    .g-xh {
-      top: 38%;
-      background: var(--blue);
-      opacity: 0.35;
-    }
-
-    .g-bl {
-      top: 72%;
-      background: var(--white-muted);
-    }
+    .g-asc { top: 16%; background: var(--blue); opacity: 0.2; }
+    .g-xh { top: 38%; background: var(--blue); opacity: 0.35; }
+    .g-bl { top: 72%; background: var(--white-muted); }
 
     .g-label {
       position: absolute;
@@ -438,14 +523,8 @@
       text-transform: uppercase;
     }
 
-    .g-asc .g-label,
-    .g-xh .g-label {
-      color: rgba(59, 94, 255, 0.4);
-    }
-
-    .g-bl .g-label {
-      color: var(--white-muted);
-    }
+    .g-asc .g-label, .g-xh .g-label { color: rgba(59, 94, 255, 0.4); }
+    .g-bl .g-label { color: var(--white-muted); }
 
     /* Animated strokes */
     .st {
@@ -455,111 +534,25 @@
       animation: drawStroke 7s ease-in-out infinite;
     }
 
-    .st-1 {
-      top: 20%;
-      left: 18%;
-      width: 2px;
-      height: 55%;
-      background: var(--blue);
-      animation-delay: 0s;
-    }
-
-    .st-2 {
-      top: 50%;
-      left: 20%;
-      width: 14%;
-      height: 2px;
-      background: var(--white-dim);
-      animation-delay: 1.2s;
-    }
-
-    .st-3 {
-      top: 20%;
-      left: 32%;
-      width: 2px;
-      height: 35%;
-      background: rgba(59, 94, 255, 0.6);
-      animation-delay: 0.6s;
-      transform: rotate(6deg);
-    }
-
-    .st-4 {
-      top: 55%;
-      left: 15%;
-      width: 22%;
-      height: 2px;
-      background: var(--blue);
-      animation-delay: 2s;
-    }
-
-    .st-5 {
-      top: 18%;
-      left: 52%;
-      width: 2px;
-      height: 55%;
-      background: var(--white-dim);
-      animation-delay: 0.3s;
-    }
-
-    .st-6 {
-      top: 38%;
-      left: 54%;
-      width: 12%;
-      height: 2px;
-      background: rgba(59, 94, 255, 0.5);
-      animation-delay: 1.8s;
-    }
-
-    .st-7 {
-      top: 20%;
-      left: 72%;
-      width: 2px;
-      height: 40%;
-      background: var(--blue);
-      animation-delay: 1s;
-      transform: rotate(-8deg);
-    }
-
-    .st-8 {
-      top: 60%;
-      left: 68%;
-      width: 18%;
-      height: 2px;
-      background: var(--white-muted);
-      animation-delay: 2.5s;
-    }
+    .st-1 { top: 20%; left: 18%; width: 2px; height: 55%; background: var(--blue); animation-delay: 0s; }
+    .st-2 { top: 50%; left: 20%; width: 14%; height: 2px; background: var(--white-dim); animation-delay: 1.2s; }
+    .st-3 { top: 20%; left: 32%; width: 2px; height: 35%; background: rgba(59, 94, 255, 0.6); animation-delay: 0.6s; transform: rotate(6deg); }
+    .st-4 { top: 55%; left: 15%; width: 22%; height: 2px; background: var(--blue); animation-delay: 2s; }
+    .st-5 { top: 18%; left: 52%; width: 2px; height: 55%; background: var(--white-dim); animation-delay: 0.3s; }
+    .st-6 { top: 38%; left: 54%; width: 12%; height: 2px; background: rgba(59, 94, 255, 0.5); animation-delay: 1.8s; }
+    .st-7 { top: 20%; left: 72%; width: 2px; height: 40%; background: var(--blue); animation-delay: 1s; transform: rotate(-8deg); }
+    .st-8 { top: 60%; left: 68%; width: 18%; height: 2px; background: var(--white-muted); animation-delay: 2.5s; }
 
     @keyframes drawStroke {
-
-      0%,
-      100% {
-        opacity: 0;
-      }
-
-      12% {
-        opacity: 0.8;
-      }
-
-      80% {
-        opacity: 0.8;
-      }
-
-      92% {
-        opacity: 0;
-      }
+      0%, 100% { opacity: 0; }
+      12% { opacity: 0.8; }
+      80% { opacity: 0.8; }
+      92% { opacity: 0; }
     }
 
     /* Collaborative cursors */
-    .cur {
-      position: absolute;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .cur svg {
-      width: 14px;
-      height: 14px;
-    }
+    .cur { position: absolute; pointer-events: none; z-index: 10; }
+    .cur svg { width: 14px; height: 14px; }
 
     .cur-tag {
       position: absolute;
@@ -573,83 +566,28 @@
       letter-spacing: 0.03em;
     }
 
-    .cur-a {
-      animation: mvA 9s ease-in-out infinite;
-    }
-
-    .cur-b {
-      animation: mvB 11s ease-in-out infinite;
-    }
-
-    .cur-c {
-      animation: mvC 10s ease-in-out infinite;
-    }
+    .cur-a { animation: mvA 9s ease-in-out infinite; }
+    .cur-b { animation: mvB 11s ease-in-out infinite; }
+    .cur-c { animation: mvC 10s ease-in-out infinite; }
 
     @keyframes mvA {
-
-      0%,
-      100% {
-        top: 28%;
-        left: 14%
-      }
-
-      25% {
-        top: 48%;
-        left: 28%
-      }
-
-      50% {
-        top: 32%;
-        left: 48%
-      }
-
-      75% {
-        top: 52%;
-        left: 22%
-      }
+      0%, 100% { top: 28%; left: 14% }
+      25% { top: 48%; left: 28% }
+      50% { top: 32%; left: 48% }
+      75% { top: 52%; left: 22% }
     }
 
     @keyframes mvB {
-
-      0%,
-      100% {
-        top: 52%;
-        left: 58%
-      }
-
-      33% {
-        top: 38%;
-        left: 72%
-      }
-
-      66% {
-        top: 58%;
-        left: 44%
-      }
+      0%, 100% { top: 52%; left: 58% }
+      33% { top: 38%; left: 72% }
+      66% { top: 58%; left: 44% }
     }
 
     @keyframes mvC {
-
-      0%,
-      100% {
-        top: 42%;
-        left: 38%
-      }
-
-      20% {
-        top: 28%;
-        left: 52%
-      }
-
-      50% {
-        top: 58%;
-        left: 68%
-      }
-
-      80% {
-        top: 32%;
-        left: 32%
-      }
+      0%, 100% { top: 42%; left: 38% }
+      20% { top: 28%; left: 52% }
+      50% { top: 58%; left: 68% }
+      80% { top: 32%; left: 32% }
     }
 
     .app-status {
@@ -663,10 +601,7 @@
       letter-spacing: 0.05em;
     }
 
-    .status-dots {
-      display: flex;
-      gap: 4px;
-    }
+    .status-dots { display: flex; gap: 4px; }
 
     .sd {
       width: 16px;
@@ -675,22 +610,9 @@
       border: 1.5px solid;
     }
 
-    .sd-1 {
-      border-color: var(--blue);
-      background: var(--blue-dim);
-    }
-
-    .sd-2 {
-      border-color: var(--white-dim);
-      background: var(--white-ghost);
-      margin-left: -4px;
-    }
-
-    .sd-3 {
-      border-color: rgba(59, 94, 255, 0.5);
-      background: var(--blue-ghost);
-      margin-left: -4px;
-    }
+    .sd-1 { border-color: var(--blue); background: var(--blue-dim); }
+    .sd-2 { border-color: var(--white-dim); background: var(--white-ghost); margin-left: -4px; }
+    .sd-3 { border-color: rgba(59, 94, 255, 0.5); background: var(--blue-ghost); margin-left: -4px; }
 
     /* Feature bullets */
     .features {
@@ -701,11 +623,7 @@
       margin-top: 32px;
     }
 
-    .feat {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
+    .feat { display: flex; gap: 16px; align-items: flex-start; }
 
     .feat-icon {
       flex-shrink: 0;
@@ -737,23 +655,12 @@
     }
 
     /* ═══════════════════════════════════════
-       SLIDE 2: PERMASALAHAN — row/table style
+       PROBLEM ROWS
     ═══════════════════════════════════════ */
     @keyframes highlightPulse {
-      0% {
-        background: transparent;
-        border-left-color: transparent;
-      }
-
-      50% {
-        background: rgba(59, 94, 255, 0.05);
-        border-left-color: var(--blue);
-      }
-
-      100% {
-        background: transparent;
-        border-left-color: transparent;
-      }
+      0% { background: transparent; border-left-color: transparent; }
+      50% { background: rgba(59, 94, 255, 0.05); border-left-color: var(--blue); }
+      100% { background: transparent; border-left-color: transparent; }
     }
 
     .problem-row {
@@ -767,25 +674,12 @@
       transition: background 0.3s;
     }
 
-    .slide.active .pr-1 {
-      animation: highlightPulse 3s infinite 0s;
-    }
+    .slide.active .pr-1 { animation: highlightPulse 3s infinite 0s; }
+    .slide.active .pr-2 { animation: highlightPulse 3s infinite 1s; }
+    .slide.active .pr-3 { animation: highlightPulse 3s infinite 2s; }
 
-    .slide.active .pr-2 {
-      animation: highlightPulse 3s infinite 1s;
-    }
-
-    .slide.active .pr-3 {
-      animation: highlightPulse 3s infinite 2s;
-    }
-
-    .problem-row:first-child {
-      border-top: 1px solid var(--border-row);
-    }
-
-    .problem-row:hover {
-      background: var(--blue-ghost);
-    }
+    .problem-row:first-child { border-top: 1px solid var(--border-row); }
+    .problem-row:hover { background: var(--blue-ghost); }
 
     .pr-num {
       font-family: var(--font-display);
@@ -824,7 +718,7 @@
     }
 
     /* ═══════════════════════════════════════
-       SLIDE 3: TUJUAN — numbered blocks
+       GOAL GRID
     ═══════════════════════════════════════ */
     .goal-grid {
       display: grid;
@@ -855,14 +749,8 @@
       transition: opacity 0.3s;
     }
 
-    .goal-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(59, 94, 255, 0.2);
-    }
-
-    .goal-card:hover::after {
-      opacity: 1;
-    }
+    .goal-card:hover { transform: translateY(-3px); border-color: rgba(59, 94, 255, 0.2); }
+    .goal-card:hover::after { opacity: 1; }
 
     .gc-num {
       font-family: var(--font-display);
@@ -888,7 +776,7 @@
     }
 
     /* ═══════════════════════════════════════
-       SLIDE 4: REFERENSI — VOSviewer crossfade
+       REFERENSI — VOSviewer crossfade
     ═══════════════════════════════════════ */
     .ref-split {
       display: grid;
@@ -917,9 +805,7 @@
       transition: opacity 1.5s ease-in-out;
     }
 
-    .vos-wrap img.on {
-      opacity: 1;
-    }
+    .vos-wrap img.on { opacity: 1; }
 
     .vos-tabs {
       display: flex;
@@ -1005,7 +891,90 @@
     }
 
     /* ═══════════════════════════════════════
-       SLIDE 5: TIMELINE
+       DSR TABLE
+    ═══════════════════════════════════════ */
+    .dsr-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: 0.82rem;
+    }
+
+    .dsr-table th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.62rem;
+      color: var(--blue);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--blue);
+    }
+
+    .dsr-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-row);
+      color: var(--white-dim);
+      line-height: 1.6;
+      vertical-align: top;
+    }
+
+    .dsr-table td:first-child {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .dsr-table tr:hover td {
+      background: var(--blue-ghost);
+    }
+
+    /* DSR Phases */
+    .dsr-phases {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .dsr-phase {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-left: 2px solid var(--blue);
+      transition: background 0.3s;
+    }
+
+    .dsr-phase:hover {
+      background: var(--blue-ghost);
+    }
+
+    .dsr-phase-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 28px;
+    }
+
+    .dsr-phase-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .dsr-phase-desc {
+      font-size: 0.78rem;
+      color: var(--white-dim);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════
+       TIMELINE
     ═══════════════════════════════════════ */
     .tl-split {
       display: grid;
@@ -1036,9 +1005,7 @@
       padding: 0 0 32px 24px;
     }
 
-    .tl-item:last-child {
-      padding-bottom: 0;
-    }
+    .tl-item:last-child { padding-bottom: 0; }
 
     .tl-item::before {
       content: '';
@@ -1052,19 +1019,15 @@
       background: var(--black);
     }
 
-    .tl-item:nth-child(2)::before {
-      border-color: var(--white-dim);
-    }
-
-    .tl-item:nth-child(3)::before {
-      border-color: var(--blue-bright);
-    }
+    .tl-item:nth-child(2)::before { border-color: var(--white-dim); }
+    .tl-item:nth-child(3)::before { border-color: var(--blue-bright); }
 
     @keyframes tlPulse {
       0% { box-shadow: 0 0 0 0 rgba(59,94,255,0.8); background: var(--black); }
       50% { box-shadow: 0 0 0 10px rgba(59,94,255,0); background: var(--blue); }
       100% { box-shadow: 0 0 0 0 rgba(59,94,255,0); background: var(--black); }
     }
+
     .slide.active .tl-1::before { animation: tlPulse 3s infinite 0s; border-color: transparent !important; }
     .slide.active .tl-2::before { animation: tlPulse 3s infinite 1s; border-color: transparent !important; }
     .slide.active .tl-3::before { animation: tlPulse 3s infinite 2s; border-color: transparent !important; }
@@ -1078,13 +1041,8 @@
       margin-bottom: 4px;
     }
 
-    .tl-item:nth-child(2) .tl-sem {
-      color: var(--white-dim);
-    }
-
-    .tl-item:nth-child(3) .tl-sem {
-      color: var(--blue-bright);
-    }
+    .tl-item:nth-child(2) .tl-sem { color: var(--white-dim); }
+    .tl-item:nth-child(3) .tl-sem { color: var(--blue-bright); }
 
     .tl-title {
       font-family: var(--font-display);
@@ -1141,9 +1099,7 @@
       margin-bottom: 16px;
     }
 
-    .luaran-item:last-child {
-      margin-bottom: 0;
-    }
+    .luaran-item:last-child { margin-bottom: 0; }
 
     .luaran-item .li-icon {
       flex-shrink: 0;
@@ -1197,96 +1153,8 @@
       margin-top: 2px;
     }
 
-    /* Closing quote */
-    .closing-quote {
-      text-align: center;
-      margin-top: 36px;
-      font-size: 0.85rem;
-      color: var(--white-muted);
-      font-style: italic;
-    }
-
-    .closing-quote strong {
-      color: var(--blue);
-      font-style: normal;
-    }
-
     /* ═══════════════════════════════════════
-       ANIMATIONS
-    ═══════════════════════════════════════ */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .anim {
-      opacity: 0;
-    }
-
-    .slide.active .anim {
-      animation: fadeUp 0.8s var(--ease) forwards;
-    }
-
-    .slide.active .anim:nth-child(1) {
-      animation-delay: 0.05s;
-    }
-
-    .slide.active .anim:nth-child(2) {
-      animation-delay: 0.15s;
-    }
-
-    .slide.active .anim:nth-child(3) {
-      animation-delay: 0.25s;
-    }
-
-    .slide.active .anim:nth-child(4) {
-      animation-delay: 0.35s;
-    }
-
-    .slide.active .anim:nth-child(5) {
-      animation-delay: 0.45s;
-    }
-
-    .slide.active .anim:nth-child(6) {
-      animation-delay: 0.55s;
-    }
-
-    /* ═══════════════════════════════════════
-       KEYBOARD HINT
-    ═══════════════════════════════════════ */
-    #hint {
-      position: fixed;
-      bottom: 28px;
-      left: 40px;
-      font-size: 0.6rem;
-      color: var(--white-muted);
-      letter-spacing: 0.08em;
-      z-index: 500;
-      transition: opacity 3s ease 5s;
-    }
-
-    #hint.hide {
-      opacity: 0;
-    }
-
-    kbd {
-      padding: 1px 6px;
-      border: 1px solid var(--border);
-      border-radius: 0;
-      font-family: var(--font-body);
-      font-size: 0.6rem;
-      background: var(--white-ghost);
-    }
-
-    /* ═══════════════════════════════════════
-       PHOTO CAROUSEL — slide 3
+       PHOTO CAROUSEL — Dokumentasi Workshop
     ═══════════════════════════════════════ */
     .photo-strip {
       width: 100%;
@@ -1333,15 +1201,8 @@
       pointer-events: none;
     }
 
-    .photo-strip::before {
-      left: 0;
-      background: linear-gradient(90deg, var(--black), transparent);
-    }
-
-    .photo-strip::after {
-      right: 0;
-      background: linear-gradient(270deg, var(--black), transparent);
-    }
+    .photo-strip::before { left: 0; background: linear-gradient(90deg, var(--black), transparent); }
+    .photo-strip::after { right: 0; background: linear-gradient(270deg, var(--black), transparent); }
 
     .photo-strip-label {
       position: absolute;
@@ -1356,27 +1217,92 @@
     }
 
     @keyframes scrollPhotos {
-      0% {
-        transform: translateX(0);
-      }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
-      100% {
-        transform: translateX(-50%);
-      }
+    /* ═══════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim { opacity: 0; }
+
+    .slide.active .anim { animation: fadeUp 0.8s var(--ease) forwards; }
+    .slide.active .anim:nth-child(1) { animation-delay: 0.05s; }
+    .slide.active .anim:nth-child(2) { animation-delay: 0.15s; }
+    .slide.active .anim:nth-child(3) { animation-delay: 0.25s; }
+    .slide.active .anim:nth-child(4) { animation-delay: 0.35s; }
+    .slide.active .anim:nth-child(5) { animation-delay: 0.45s; }
+    .slide.active .anim:nth-child(6) { animation-delay: 0.55s; }
+
+    /* ═══════════════════════════════════════
+       KEYBOARD HINT
+    ═══════════════════════════════════════ */
+    #hint {
+      position: fixed;
+      bottom: 28px;
+      left: 40px;
+      font-size: 0.6rem;
+      color: var(--white-muted);
+      letter-spacing: 0.08em;
+      z-index: 500;
+      transition: opacity 3s ease 5s;
+    }
+
+    #hint.hide { opacity: 0; }
+
+    kbd {
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      background: var(--white-ghost);
+    }
+
+    /* Closing quote */
+    .closing-quote {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.85rem;
+      color: var(--white-muted);
+      font-style: italic;
+    }
+
+    .closing-quote strong {
+      color: var(--blue);
+      font-style: normal;
     }
 
     /* ═══════════════════════════════════════
        RESPONSIVE
     ═══════════════════════════════════════ */
     @media (max-width: 900px) {
-      .slide {
-        align-items: flex-start;
-        padding: 80px 0;
+      body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
       }
-      
+
+      .slide {
+        position: relative;
+        opacity: 1;
+        pointer-events: auto;
+        min-height: 100vh;
+        height: auto;
+        align-items: flex-start;
+        padding: 100px 0 60px;
+        border-bottom: 1px solid var(--border-row);
+      }
+
       .slide-inner, .slide-inner[style] {
         padding: 0 24px !important;
         height: auto !important;
+        max-width: 100% !important;
       }
 
       .split,
@@ -1390,39 +1316,100 @@
         grid-template-columns: 1fr;
       }
 
-      .arrow {
-        display: none;
+      .arrow { display: none; }
+      #progress { display: none; }
+      #counter { display: none; }
+      #hint { display: none; }
+
+      #topnav {
+        padding: 0 20px;
+        height: 60px;
+        background: var(--black);
+        mix-blend-mode: normal;
+        border-bottom: 1px solid var(--border);
+      }
+
+      #topnav .nav-links { display: none; }
+
+      #langToggle {
+        top: 16px;
+        right: 20px;
+        bottom: auto;
+        left: auto;
+        transform: none;
       }
 
       .mega, .mega[style] {
-        font-size: clamp(1.8rem, 8vw, 2.5rem) !important;
+        font-size: clamp(1.6rem, 7vw, 2.2rem) !important;
         margin-bottom: 16px !important;
+        line-height: 1.05 !important;
       }
 
-      #s0 h1 { font-size: 2rem; }
-      #s0 .bg-type { font-size: 5rem; bottom: -2vh; }
+      #s0 h1 { font-size: 1.8rem !important; line-height: 1.1 !important; }
+      #s0 .bg-type { font-size: 4rem; bottom: -2vh; }
+      #s0 .content { padding: 0 24px !important; }
+      #s0 .meta-row { gap: 16px; }
 
       .app-canvas { height: 240px; }
-      
       .photo-strip { height: 180px !important; }
-      
+      .photo-slideshow { height: 260px !important; }
       .vos-wrap { height: 50vh !important; margin-top: 16px; }
       .vos-tabs { flex-wrap: wrap; }
-      
       .problem-row { grid-template-columns: 1fr; gap: 8px; padding-left: 12px; }
       .pr-num { font-size: 1.8rem; margin-bottom: 4px; }
-      
       .tl-item::before { left: -18px; }
       .timeline { padding-left: 16px; margin-bottom: 24px; }
-      
       .stat-row { gap: 8px; }
-      
-      #topnav { padding: 0 20px; height: 60px; }
-      #topnav .nav-links { display: none; }
-      
-      /* Make iframe container responsive */
-      #s3 .slide-inner { display: block !important; }
-      #s3 .anim iframe { height: 60vh !important; }
+
+      #s4 .slide-inner { display: block !important; }
+      #s4 .anim iframe { height: 60vh !important; }
+
+      .dsr-table { font-size: 0.72rem; }
+      .dsr-table th, .dsr-table td { padding: 8px 10px; }
+
+      .dsr-phases { gap: 8px; }
+      .dsr-phase { padding: 10px 12px; }
+
+      /* Make all slides visible in scroll mode */
+      .anim { opacity: 1 !important; animation: none !important; }
+    }
+    /* ═══════════════════════════════════════
+       PRINT STYLES (PDF DOWNLOAD)
+    ═══════════════════════════════════════ */
+    @media print {
+      body, html {
+        background: #060606 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      #topnav, .arrow, #hint, .slide-counter, #langToggle {
+        display: none !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        page-break-after: always;
+        break-after: page;
+        height: 100vh !important;
+        min-height: 100vh !important;
+        background: #060606 !important;
+        z-index: 1 !important;
+      }
+      .slide-inner {
+        opacity: 1 !important;
+      }
+      .anim {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -1430,35 +1417,39 @@
 <body>
 
   <!-- Progress -->
-  <div id="progress" style="width:16.66%"></div>
+  <div id="progress" style="width:10%"></div>
+
+  <!-- Language Toggle -->
+  <button id="langToggle" onclick="toggleLang()">EN</button>
 
   <!-- Top Nav -->
   <nav id="topnav">
     <div class="logo dyn-font">Font Object</div>
     <ul class="nav-links">
-      <li><button onclick="go(0)" class="active" id="nb0">Judul</button></li>
-      <li><button onclick="go(1)" id="nb1">Latar</button></li>
-      <li><button onclick="go(2)" id="nb2">Masalah</button></li>
-      <li><button onclick="go(3)" id="nb3">Purwarupa</button></li>
-      <li><button onclick="go(4)" id="nb4">Tujuan</button></li>
-      <li><button onclick="go(5)" id="nb5">Referensi</button></li>
-      <li><button onclick="go(6)" id="nb6">Timeline</button></li>
-      <li><button onclick="go(7)" id="nb7">Selesai</button></li>
-      <li><button onclick="toggleFS()" id="btnFS"
-          style="margin-left: 20px; border: 1px solid var(--border); padding: 4px 12px; border-radius: 4px;">Fullscreen
-          (F)</button></li>
+      <li><button onclick="go(0)" class="active" id="nb0" data-id="nav.0">Judul</button></li>
+      <li><button onclick="go(1)" id="nb1" data-id="nav.1">Latar</button></li>
+      <li><button onclick="go(2)" id="nb2" data-id="nav.2">Konteks</button></li>
+      <li><button onclick="go(3)" id="nb3" data-id="nav.3">Masalah</button></li>
+      <li><button onclick="go(4)" id="nb4" data-id="nav.4">Purwarupa</button></li>
+      <li><button onclick="go(5)" id="nb5" data-id="nav.5">Tujuan</button></li>
+      <li><button onclick="go(6)" id="nb6" data-id="nav.6">Referensi</button></li>
+      <li><button onclick="go(7)" id="nb7" data-id="nav.7">Metodologi</button></li>
+      <li><button onclick="go(8)" id="nb8" data-id="nav.8">Timeline</button></li>
+      <li><button onclick="go(9)" id="nb9" data-id="nav.9">Sumber</button></li>
+      <li><button onclick="go(10)" id="nb10" data-id="nav.10">Selesai</button></li>
+      <li><button onclick="toggleFS()" id="btnFS" data-id="nav.fs" style="margin-left: 20px; border: 1px solid var(--border); padding: 4px 12px; border-radius: 4px;">Fullscreen (F)</button></li>
     </ul>
   </nav>
 
   <!-- Counter -->
-  <div id="counter">01 — 08</div>
+  <div id="counter">01 — 10</div>
 
   <!-- Arrows -->
   <button class="arrow" id="arr-l" onclick="prev()" aria-label="Previous">‹</button>
   <button class="arrow" id="arr-r" onclick="next()" aria-label="Next">›</button>
 
   <!-- Hint -->
-  <div id="hint"><kbd>←</kbd> <kbd>→</kbd> navigasi &nbsp;&nbsp; <kbd>F</kbd> fullscreen</div>
+  <div id="hint"><kbd>←</kbd> <kbd>→</kbd> <span data-id="id.hint1">navigasi</span> &nbsp;&nbsp; <kbd>F</kbd> <span data-id="id.hint2">fullscreen</span></div>
 
   <!-- ═══════════════════════════════════════════
        SLIDE 0 — JUDUL
@@ -1467,157 +1458,184 @@
     <div class="bg-type" aria-hidden="true">DIWO</div>
     <div class="blue-line"></div>
     <div class="content">
-      <div class="pre-label anim">Proposal Tesis — Magister Desain ITS</div>
-      <h1 class="anim">
-        Penerapan Metode <span class="blue">DIWO</span><br>
-        dalam Pendidikan<br>
-        Tipografi melalui<br>
-        Platform <span class="blue dyn-font">"Font Object"</span>
+      <div class="pre-label anim" data-id="id.proposal">Proposal Tesis — Magister Desain ITS</div>
+      <h1 class="anim" style="font-size: clamp(1.8rem, 4vw, 3.2rem);">
+        <span data-id="id.title">Metode <span class="blue">DIWO</span> dalam<br>
+        Perspektif <span class="blue">Gotong Royong</span><br>
+        di Indonesia pada Penciptaan<br>
+        Aplikasi <span class="blue">Font Kolaboratif</span></span>
       </h1>
       <div class="anim"
         style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; margin-bottom: 24px; color: var(--blue);">
-        Ariel Muhammad Zeian</div>
-      <p class="subtitle anim">Mengintegrasikan Human-Centered Design, teknologi web, dan edukasi desain kolaboratif
-        untuk mendemokratisasi perancangan huruf.</p>
+        <span data-id="id.author">Ariel Muhammad Zeian (6028261012)</span></div>
+      <p class="subtitle anim"><span data-id="id.subtitle">Menyelidiki metode DIWO melalui lensa kearifan lokal Indonesia — Gotong Royong — dalam penciptaan web app "Font Object" sebagai artefak kolaboratif lintas disiplin.</span></p>
       <div class="meta-row anim">
-        <span class="meta-item"><span class="dot"></span>Desain & Tipografi</span>
-        <span class="meta-item"><span class="dot"></span>DIWO — Do-It-With-Others</span>
-        <span class="meta-item"><span class="dot"></span>Web App Eksperimental</span>
+        <span class="meta-item"><span class="dot"></span><span data-id="id.tag1">DIWO × Gotong Royong</span></span>
+        <span class="meta-item"><span class="dot"></span><span data-id="id.tag2">Font Kolaboratif</span></span>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 1 — LATAR BELAKANG + WEBAPP
+       SLIDE 1 — LATAR BELAKANG
   ═══════════════════════════════════════════ -->
   <section class="slide" id="s1">
     <div class="slide-inner split">
       <!-- Text -->
       <div>
-        <span class="label anim">01 — Latar Belakang</span>
+        <span class="label anim"><span data-id="id.s1label">01 — Latar Belakang</span></span>
         <h2 class="mega anim" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 20px;">
-          Perancangan huruf<br>masih bersifat <span class="blue">soliter</span><br>dan <span
-            class="blue">eksklusif</span>
+          <span data-id="id.s1title"><span class="blue">DIWO</span> (Do It With Others)<br>& Perspektif <span class="blue">Lokal</span></span>
         </h2>
-        <p class="body-text anim">Berangkat dari latar belakang pendidikan saya di bidang Seni Rupa dan Desain, saya
-          menemukan bahwa praktik perancangan huruf saat ini masih bersifat soliter dan aksesnya sangat terbatas bagi
-          masyarakat awam.</p>
-        <ul class="features anim">
-          <li class="feat">
-            <div>
-              <h4>Shared Canvas</h4>
-              <p>Kanvas bersama untuk merancang huruf secara kolaboratif dan real-time di browser.</p>
-            </div>
-          </li>
-          <li class="feat">
-            <div>
-              <h4>Demokratisasi Tipografi</h4>
-              <p>Siapa saja dapat ikut merancang — tanpa perlu perangkat lunak khusus.</p>
-            </div>
-          </li>
-          <li class="feat">
-            <div>
-              <h4>Human-Centered Design</h4>
-              <p>Sejalan dengan visi S2 Desain ITS: memadukan kepekaan visual, teknologi, dan interaksi sosial.</p>
-            </div>
-          </li>
-        </ul>
+        <p class="body-text anim"><span data-id="id.s1p1">DIWO sekiranya muncul di Eropa sekitar tahun 2010-an sebagai metode ko-kreasi artistik yang desentralistik. Namun, perspektif DIWO masih didominasi pandangan Eropa/Barat.</span></p>
+        <p class="body-text anim" style="margin-top: 16px;"><span data-id="id.s1p2">Setelah saya menjalani residensi <strong><a href="https://www.hackteria.org/wiki/CoLabs_Chiang_Mai" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">DIWO CoLabs di Chiang Mai</a></strong> yang diselenggarakan oleh <strong><a href="https://www.hackteria.org/" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Hackteria</a></strong>, diskusi saya dengan <strong><a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Dr. Marc R. Dusseiller</a></strong> memunculkan pertanyaan kritis: bagaimana jika DIWO dilihat dari perspektif lokal Indonesia?</span></p>
+        <div class="anim" style="margin-top: 24px; padding: 16px 20px; border-left: 2px solid var(--blue); background: var(--blue-ghost);">
+          <p style="font-size: 0.85rem; color: var(--white-dim); line-height: 1.7; font-style: italic;">
+            <span data-id="id.s1quote">"Especially through your lens from Pasuruan and not from Europe."</span>
+          </p>
+          <p style="font-size: 0.65rem; color: var(--white-muted); margin-top: 8px; font-family: var(--font-display); letter-spacing: 0.05em;">
+            — Dr. Marc R. Dusseiller, Hackteria
+          </p>
+        </div>
+        <div class="anim" style="margin-top: 16px;">
+          <p style="font-size: 0.65rem; color: var(--white-muted); line-height: 1.6; font-family: var(--font-display); letter-spacing: 0.02em;">
+            <strong><span data-id="id.s1ref">SUMBER RUJUKAN:</span></strong><br><a href="https://marcgarrett.org/cv/" target="_blank" style="color: inherit; text-decoration: underline;">Garrett, M.</a> (2014). <em>DIWO (Do-It-With-Others): Artistic co-creation as a decentralized method of peer empowerment in today's multitude</em>. SEAD: White Papers.
+          </p>
+        </div>
       </div>
-      <!-- Webapp -->
+      <!-- Photo Slideshow from Arai -->
       <div class="anim">
-        <div class="app-frame">
-          <div class="app-bar">
-            <div class="app-dot"></div>
-            <div class="app-dot"></div>
-            <div class="app-dot"></div>
-            <div class="app-url">fontobject.app / canvas / shared-session</div>
-          </div>
-          <div class="app-canvas">
-            <div class="app-grid"></div>
-            <div class="guide g-asc"><span class="g-label">ASCENDER</span></div>
-            <div class="guide g-xh"><span class="g-label">X-HEIGHT</span></div>
-            <div class="guide g-bl"><span class="g-label">BASELINE</span></div>
-            <!-- Strokes -->
-            <div class="st st-1"></div>
-            <div class="st st-2"></div>
-            <div class="st st-3"></div>
-            <div class="st st-4"></div>
-            <div class="st st-5"></div>
-            <div class="st st-6"></div>
-            <div class="st st-7"></div>
-            <div class="st st-8"></div>
-            <!-- Cursors -->
-            <div class="cur cur-a">
-              <svg viewBox="0 0 16 16">
-                <path d="M1 1l5.5 14 2-6.5L15 6z" fill="#3b5eff" stroke="#f5f5f0" stroke-width="0.5" />
-              </svg>
-              <span class="cur-tag" style="background:var(--blue);color:#fff;">Rina</span>
-            </div>
-            <div class="cur cur-b">
-              <svg viewBox="0 0 16 16">
-                <path d="M1 1l5.5 14 2-6.5L15 6z" fill="#f5f5f0" stroke="#888" stroke-width="0.5" />
-              </svg>
-              <span class="cur-tag" style="background:rgba(245,245,240,0.9);color:#0a0a0a;">Dimas</span>
-            </div>
-            <div class="cur cur-c">
-              <svg viewBox="0 0 16 16">
-                <path d="M1 1l5.5 14 2-6.5L15 6z" fill="#5b7aff" stroke="#f5f5f0" stroke-width="0.5" />
-              </svg>
-              <span class="cur-tag" style="background:var(--blue-bright);color:#fff;">Sari</span>
-            </div>
-          </div>
-          <div class="app-status">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <div class="status-dots">
-                <div class="sd sd-1"></div>
-                <div class="sd sd-2"></div>
-                <div class="sd sd-3"></div>
-              </div>
-              <span>3 kolaborator aktif</span>
-            </div>
-            <span>Glyph: A — Sesi #04a8</span>
-          </div>
+        <div class="photo-slideshow" id="araiSlideshow">
+          <img src="Arai/IMG_5218.jpg" alt="Residensi DIWO 1" class="on">
+          <img src="Arai/IMG_5240.jpg" alt="Residensi DIWO 2">
+          <img src="Arai/IMG_5279.jpg" alt="Residensi DIWO 3">
+          <img src="Arai/IMG_6209.JPG" alt="Residensi DIWO 4">
+          <img src="Arai/IMG_6896.JPG" alt="Residensi DIWO 5">
+          <img src="Arai/IMG_6922.JPG" alt="Residensi DIWO 6">
+          <img src="Arai/IMG_7073.JPG" alt="Residensi DIWO 7">
+          <img src="Arai/IMG_7221.JPG" alt="Residensi DIWO 8">
+          <img src="Arai/IMG_7354.JPG" alt="Residensi DIWO 9">
+          <img src="Arai/IMG_7437.JPG" alt="Residensi DIWO 10">
+          <img src="Arai/IMG_7483.JPG" alt="Residensi DIWO 11">
+          <img src="Arai/IMG_7824.JPG" alt="Residensi DIWO 12">
+          <img src="Arai/IMG_7868.JPG" alt="Residensi DIWO 13">
+          <img src="Arai/IMG_7968.JPG" alt="Residensi DIWO 14">
+          <span class="photo-slideshow-label"><span data-id="id.s1photolabel">Dokumentasi Residensi</span></span>
+          <div class="photo-slideshow-dots" id="araiDots"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 2 — PERMASALAHAN
+       SLIDE 2 — KONTEKS: DIWO × GOTONG ROYONG
   ═══════════════════════════════════════════ -->
   <section class="slide" id="s2">
+    <div class="slide-inner split">
+      <!-- Text -->
+      <div>
+        <span class="label anim"><span data-id="id.s2label">02 — Konteks Pendekatan</span></span>
+        <h2 class="mega anim" style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 24px;">
+          <span data-id="id.s2title">Memaknai <em>"Otherness"</em><br>dalam <span class="blue">DIWO</span> & <span class="blue">Gotong Royong</span></span>
+        </h2>
+        <p class="body-text anim"><span data-id="id.s2p1">Dalam percakapan saya dengan <a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Dr. Marc Dusseiller</a>, ia menyampaikan bahwa makna "Others" dalam DIWO telah meluas jauh melampaui batas disiplin:</span></p>
+        <div class="anim" style="margin-top: 16px; padding: 16px 20px; border-left: 2px solid var(--blue); background: var(--blue-ghost);">
+          <p style="font-size: 0.82rem; color: var(--white-dim); line-height: 1.7; font-style: italic;">
+            "While at that earlier time, we mostly talk about beyond discipline. Artists work with other background people, etc. The 'others' has even taken a larger meaning... different cultures, disciplines, YES... but also beyond. Aliens, bacteria, queer nature. Otherness... also as indigenous knowledge systems, post-capitalism."
+          </p>
+          <p style="font-size: 0.65rem; color: var(--white-muted); margin-top: 8px; font-family: var(--font-display);">
+            — Dr. Marc R. Dusseiller
+          </p>
+        </div>
+        <p class="body-text anim" style="margin-top: 16px;"><span data-id="id.s2p2"><strong><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Grace Samboh</a></strong> dalam <a href="https://www.hackteria.org/wordpress/wp-content/uploads/2015/09/GotongRoyong_HLab14book-Sep10-Pages-90-91-92-93-94-95-98.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">esainya</a> menjelaskan: <strong>Gotong Royong bukan genre, melainkan metode</strong> — sebuah pendekatan atau rangkaian proses yang tidak harus segera berakhir. Gotong Royong memiliki <strong>struktur organik</strong> dan menekankan <strong>ide bersama</strong>, bukan peran individu.</span></p>
+        <div class="anim" style="margin-top: 16px;">
+          <p style="font-size: 0.65rem; color: var(--white-muted); line-height: 1.6; font-family: var(--font-display); letter-spacing: 0.02em;">
+            <strong><span data-id="id.s2ref">SUMBER RUJUKAN:</span></strong><br><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: inherit; text-decoration: underline;">Samboh, G.</a> (2014). <em>Gotong Royong Art</em> — HackteriaLab 2014 Yogyakarta.<br>
+            Geertz, C. (1983). <em>Local Knowledge: Further Essays in Interpretive Anthropology</em>.
+          </p>
+        </div>
+      </div>
+      <!-- Graphic/Visual Element -->
+      <div class="anim">
+        <div class="app-frame" style="position: relative; height: 450px; background: var(--black-card); border: 1px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+          <div class="app-grid"></div>
+
+          <div style="position: relative; z-index: 2; width: 100%; padding: 24px;">
+            <!-- DIWO Side -->
+            <div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border-row);">
+              <div style="font-family: var(--font-display); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--blue); margin-bottom: 8px; font-weight: 700;">DIWO (EROPA)</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 0.75rem;">
+                <span style="color: var(--white-ghost);">Beyond Discipline</span>
+                <span style="color: var(--white-muted);">Cross-Culture</span>
+                <span style="color: var(--white-dim);">Bacteria</span>
+                <span style="color: rgba(59, 94, 255, 0.6);">Queer Nature</span>
+                <span style="color: var(--blue-bright);">AI</span>
+                <span style="color: var(--blue);">Post-Capitalism</span>
+              </div>
+            </div>
+
+            <!-- Titik Temu -->
+            <div style="text-align: center; padding: 16px 0; margin-bottom: 20px; border-bottom: 1px solid var(--border-row);">
+              <div style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em;">
+                <span data-id="id.s2titiktemu">KOLABORASI LIYAN</span>
+              </div>
+              <div style="font-size: 0.65rem; color: var(--white-muted); margin-top: 4px; letter-spacing: 0.05em;">
+                <span data-id="id.s2titiktemudesc">Non-hierarkis · Tidak antroposentrik · Ekosistem partisipatif setara</span>
+              </div>
+            </div>
+
+            <!-- Gotong Royong Side -->
+            <div>
+              <div style="font-family: var(--font-display); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--blue); margin-bottom: 8px; font-weight: 700;">GOTONG ROYONG (INDONESIA)</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 0.75rem;">
+                <span style="color: var(--white-ghost);"><span data-id="id.s2gr1">Ide Bersama</span></span>
+                <span style="color: var(--white-muted);"><span data-id="id.s2gr2">Struktur Organik</span></span>
+                <span style="color: var(--white-dim);"><span data-id="id.s2gr3">Kegunaan Bersama</span></span>
+                <span style="color: rgba(59, 94, 255, 0.6);"><span data-id="id.s2gr4">Tidak Antroposentrik</span></span>
+                <span style="color: var(--blue-bright);"><span data-id="id.s2gr5">Indigenous Knowledge</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decorative -->
+          <div style="position: absolute; left: 50%; top: 10%; bottom: 10%; width: 1px; background: var(--blue); opacity: 0.1;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 3 — RUMUSAN MASALAH
+  ═══════════════════════════════════════════ -->
+  <section class="slide" id="s3">
     <div class="slide-inner" style="padding-top: 80px;">
-      <span class="label anim">02 — Permasalahan</span>
+      <span class="label anim"><span data-id="id.s3label">03 — Rumusan Masalah</span></span>
       <h2 class="mega anim" style="font-size: clamp(1.6rem, 3vw, 2.6rem); margin-bottom: 36px;">
-        Fokus riset saya: <span class="blue">dinamika interaksi</span>,<br>bukan sekadar teknis aplikasi
+        <span data-id="id.s3title">Fokus riset saya: <span class="blue">DIWO × Gotong Royong</span><br>dalam penciptaan font kolaboratif</span>
       </h2>
       <div class="anim">
         <div class="problem-row pr-1">
           <div class="pr-num">01</div>
           <div>
-            <div class="pr-title">Dinamika Kolaborasi Lintas Disiplin</div>
-            <div class="pr-desc">Bagaimana dinamika interaksi visual yang terjadi ketika individu dari berbagai latar
-              belakang dan usia dituntut berkolaborasi merancang satu <em>font</em> dalam kanvas digital yang sama?
-            </div>
-            <span class="pr-tag">Interaksi</span>
+            <div class="pr-title"><span data-id="id.s3q1title">Perspektif Lokal pada Metode Global</span></div>
+            <div class="pr-desc"><span data-id="id.s3q1desc">Bagaimana metode DIWO dapat dipahami dan diterapkan melalui perspektif Gotong Royong sebagai pendekatan kearifan lokal Indonesia dalam penciptaan font kolaboratif?</span></div>
+            <span class="pr-tag"><span data-id="id.s3q1tag">Gotong Royong</span></span>
           </div>
         </div>
         <div class="problem-row pr-2">
           <div class="pr-num">02</div>
           <div>
-            <div class="pr-title">Efektivitas Metode DIWO</div>
-            <div class="pr-desc">Apakah pendekatan kolaboratif <em>Do-It-With-Others</em> melalui platform "Font Object"
-              terbukti efektif meningkatkan pemahaman masyarakat awam terhadap anatomi dan proporsi huruf?</div>
-            <span class="pr-tag">Edukasi</span>
+            <div class="pr-title"><span data-id="id.s3q2title">Dinamika Kolaborasi Lintas Disiplin</span></div>
+            <div class="pr-desc"><span data-id="id.s3q2desc">Bagaimana dinamika kolaborasi lintas disiplin terjadi ketika praktisi dari berbagai latar belakang dikumpulkan untuk membuat font bersama melalui web app "Font Object"?</span></div>
+            <span class="pr-tag"><span data-id="id.s3q2tag">Kolaborasi Liyan</span></span>
           </div>
         </div>
         <div class="problem-row pr-3">
           <div class="pr-num">03</div>
           <div>
-            <div class="pr-title">Tantangan Sistemik Pendidikan</div>
-            <div class="pr-desc">Menjawab urgensi akademis: bagaimana menciptakan sistem pendidikan desain yang lebih
-              inklusif, terbuka, dan aksesibel melalui instrumen digital eksperimental.</div>
-            <span class="pr-tag">Inklusivitas</span>
+            <div class="pr-title"><span data-id="id.s3q3title">Artefak sebagai Instrumen Pengetahuan</span></div>
+            <div class="pr-desc"><span data-id="id.s3q3desc">Bagaimana web app "Font Object" sebagai artefak penciptaan menjadi instrumen penerapan pengetahuan DIWO × Gotong Royong?</span></div>
+            <span class="pr-tag"><span data-id="id.s3q3tag">Penciptaan Karya</span></span>
           </div>
         </div>
       </div>
@@ -1625,12 +1643,15 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 3 — PURWARUPA
+       SLIDE 4 — PURWARUPA
   ═══════════════════════════════════════════ -->
-  <section class="slide" id="s3">
+  <section class="slide" id="s4">
     <div class="slide-inner"
       style="max-width: 100%; padding: 0 40px; height: 100vh; display: flex; flex-direction: column; justify-content: center;">
-      <span class="label anim" style="margin-top: 80px;">03 — Purwarupa Aplikasi</span>
+      <span class="label anim" style="margin-top: 80px;"><span data-id="id.s4label">04 — Purwarupa Aplikasi: Font Object</span></span>
+      <p class="body-text anim" style="font-size: 0.85rem; margin-bottom: 16px; max-width: 800px;">
+        <span data-id="id.s4desc">Nama "Font Object" terinspirasi dari istilah <strong>"Found Object"</strong> (<em>objet trouvé</em>) — di mana objek keseharian diangkat menjadi karya seni. Begitu pula, huruf yang dirancang bersama oleh praktisi lintas disiplin menjadi artefak kolaboratif yang memiliki nilai seni dan pengetahuan.</span>
+      </p>
       <div class="anim"
         style="flex: 1; margin-bottom: 40px; border-radius: 0; overflow: hidden; border: 1px solid var(--border);">
         <iframe src="https://stafatorrentnet.github.io/Ngefont/" style="width: 100%; height: 100%; border: none;"
@@ -1640,13 +1661,13 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 4 — TUJUAN
+       SLIDE 5 — DOKUMENTASI WORKSHOP & TUJUAN
   ═══════════════════════════════════════════ -->
-  <section class="slide" id="s4">
+  <section class="slide" id="s5">
     <div class="slide-inner" style="padding-top: 60px;">
       <!-- Photo carousel from Dokumentasi -->
       <div class="photo-strip anim" style="position: relative;">
-        <span class="label anim" style="position: absolute; bottom: 20px; left: 24px; z-index: 10; background: rgba(10,10,10,0.85); padding: 10px 16px; margin: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">04 — Tujuan Penelitian Saya</span>
+        <span class="label anim" style="position: absolute; bottom: 20px; left: 24px; z-index: 10; background: rgba(10,10,10,0.85); padding: 10px 16px; margin: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.5);"><span data-id="id.s5label">05 — Dokumentasi Workshop & Tujuan Penelitian</span></span>
         <div class="photo-track" id="photoTrack">
           <div class="photo-group">
             <img src="Dokumentasi/IMG_0882.JPG" alt="Dokumentasi 1">
@@ -1666,38 +1687,35 @@
             <img src="Dokumentasi/IMG_0957.JPG" alt="Dokumentasi 6">
           </div>
         </div>
-        <span class="photo-strip-label">Dokumentasi Workshop</span>
+        <span class="photo-strip-label"><span data-id="id.s5photolabel">Dokumentasi Workshop</span></span>
       </div>
       <h2 class="mega anim" style="font-size: clamp(1.6rem, 3vw, 2.6rem); margin-bottom: 8px;">
-        Tiga tujuan utama <span class="blue">penelitian saya</span>
+        <span data-id="id.s5goaltitle">Tiga tujuan utama <span class="blue">penelitian saya</span></span>
       </h2>
       <div class="goal-grid anim">
         <div class="goal-card">
           <div class="gc-num">01</div>
-          <div class="gc-title">Menguji Efektivitas Metode DIWO</div>
-          <div class="gc-desc">Mengukur dan mengevaluasi efektivitas metode <em>Do-It-With-Others</em> dalam lingkup
-            pendidikan tipografi, menggunakan platform "Font Object" sebagai laboratorium uji eksperimental.</div>
+          <div class="gc-title"><span data-id="id.s5g1title">Meriset Pendekatan Lokal</span></div>
+          <div class="gc-desc"><span data-id="id.s5g1desc">Meriset pendekatan lokal (Gotong Royong) pada metode global (DIWO) dalam konteks penciptaan font kolaboratif bersama praktisi lintas disiplin.</span></div>
         </div>
         <div class="goal-card">
           <div class="gc-num">02</div>
-          <div class="gc-title">Menganalisis Negosiasi Visual</div>
-          <div class="gc-desc">Mengevaluasi bagaimana partisipan berdiskusi, berkompromi, dan mencapai kesepakatan
-            estetika dalam proses merancang huruf bersama melalui fitur <em>shared canvas</em>.</div>
+          <div class="gc-title"><span data-id="id.s5g2title">Menciptakan Artefak</span></div>
+          <div class="gc-desc"><span data-id="id.s5g2desc">Menciptakan web app "Font Object" sebagai artefak yang menerapkan pengetahuan melalui penciptaan (<em>practice-based</em>), terinspirasi dari konsep "Found Object".</span></div>
         </div>
         <div class="goal-card">
           <div class="gc-num">03</div>
-          <div class="gc-title">Membuktikan Hipotesis Empiris</div>
-          <div class="gc-desc">Membuktikan bahwa instrumen digital ko-kreatif mampu membantu masyarakat awam memahami
-            prinsip perancangan desain secara lebih partisipatif dibanding metode individual konvensional.</div>
+          <div class="gc-title"><span data-id="id.s5g3title">Menganalisis Kolaborasi Liyan</span></div>
+          <div class="gc-desc"><span data-id="id.s5g3desc">Menganalisis dinamika kolaborasi liyan dan interaksi praktisi lintas disiplin dalam penggunaan platform "Font Object" sebagai instrumen pengetahuan.</span></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 5 — REFERENSI & POSISI RISET
+       SLIDE 6 — REFERENSI & POSISI RISET
   ═══════════════════════════════════════════ -->
-  <section class="slide" id="s5">
+  <section class="slide" id="s6">
     <div class="slide-inner ref-split" style="padding-top: 80px;">
       <!-- VOSviewer -->
       <div class="anim">
@@ -1714,99 +1732,182 @@
       </div>
       <!-- Content -->
       <div>
-        <span class="label anim">05 — Referensi & Posisi Riset</span>
+        <span class="label anim"><span data-id="id.s6label">06 — Referensi & Posisi Riset</span></span>
         <h2 class="mega anim" style="font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 20px;">
-          <span class="blue">Research gap</span><br>yang saya isi melalui tesis ini
+          <span data-id="id.s6title"><span class="blue">Research gap</span><br>yang saya isi melalui tesis ini</span>
         </h2>
         <div class="stat-row anim">
           <div class="stat">
             <div class="stat-val">199</div>
-            <div class="stat-lbl">Literatur Global</div>
+            <div class="stat-lbl"><span data-id="id.s6stat1">Literatur Global</span></div>
           </div>
           <div class="stat">
             <div class="stat-val">35%</div>
-            <div class="stat-lbl">Menyinggung Edukasi</div>
+            <div class="stat-lbl"><span data-id="id.s6stat2">Menyinggung Kolaborasi</span></div>
           </div>
           <div class="stat">
             <div class="stat-val">0</div>
-            <div class="stat-lbl">Font + DIWO</div>
+            <div class="stat-lbl"><span data-id="id.s6stat3">Font + DIWO + Gotong Royong</span></div>
           </div>
         </div>
         <p class="body-text anim" style="font-size:0.82rem;">
-          <strong>Saya memetakan 199 jurnal global</strong> yang dikumpulkan melalui perangkat lunak <strong>Publish or
-            Perish</strong>, lalu mengolah visualisasinya dengan <strong>VOSviewer</strong>. Hasilnya menunjukkan
-          publikasi mengenai <em>"font"</em> mayoritas berfokus pada teknis dan legibilitas statis. Sangat jarang
-          ditemukan riset yang mengintegrasikan <strong>perancangan huruf + pendidikan kolaboratif</strong>.
+          <span data-id="id.s6p1"><strong>Saya memetakan 199 jurnal global</strong> yang dikumpulkan melalui perangkat lunak <strong>Publish or Perish</strong>, lalu mengolah visualisasinya dengan <strong>VOSviewer</strong>. Hasilnya menunjukkan publikasi mengenai <em>"font"</em> mayoritas berfokus pada teknis statis. Sangat jarang ditemukan riset yang mengintegrasikan <strong>penciptaan huruf kolaboratif + kearifan lokal</strong>.</span>
         </p>
         <div class="gap-box anim">
-          <h4>/ Posisi Tesis Saya</h4>
-          <p>Saya mengisi celah kosong literatur ini dengan pendekatan interdisiplin — menghubungkan <em>Typography,
-              Collaborative Education,</em> dan <em>Digital Platform</em>, yang sejalan dengan semangat dan keunggulan
-            S2 Desain ITS.</p>
+          <h4><span data-id="id.s6gaptitle">/ Posisi Tesis Saya</span></h4>
+          <p><span data-id="id.s6gapdesc">Saya mengisi celah kosong literatur ini dengan pendekatan interdisiplin — menghubungkan <em>DIWO, Gotong Royong,</em> dan <em>Penciptaan Font Kolaboratif melalui Platform Digital</em>.</span></p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 6 — TIMELINE
+       SLIDE 7 — METODOLOGI DSR
   ═══════════════════════════════════════════ -->
-  <section class="slide" id="s6">
+  <section class="slide" id="s7">
     <div class="slide-inner" style="padding-top: 80px;">
-      <span class="label anim">06 — Linimasa Penelitian Saya</span>
+      <span class="label anim"><span data-id="id.s7label">07 — Metodologi: Design Science Research</span></span>
       <h2 class="mega anim" style="font-size: clamp(1.4rem, 2.8vw, 2.2rem); margin-bottom: 8px;">
-        Terintegrasi dengan <span class="blue">kurikulum 4 semester</span><br>S2 Desain ITS
+        <span data-id="id.s7title">Meneliti <span class="blue">melalui desain</span>,<br>bukan hanya <em>tentang</em> desain</span>
+      </h2>
+
+      <div class="split" style="margin-top: 32px; gap: 40px; align-items: start;">
+        <!-- DSR Table -->
+        <div class="anim">
+          <table class="dsr-table">
+            <thead>
+              <tr>
+                <th>DSR</th>
+                <th><span data-id="id.s7col2">Penciptaan Karya (Biasa)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span data-id="id.s7r1c1">Titik awal: <strong>Masalah/gap nyata</strong></span></td>
+                <td><span data-id="id.s7r1c2">Titik awal: Ide karya</span></td>
+              </tr>
+              <tr>
+                <td><span data-id="id.s7r2c1">Fokus: <strong>Problem → Solusi → Validasi</strong></span></td>
+                <td><span data-id="id.s7r2c2">Fokus: Produksi output</span></td>
+              </tr>
+              <tr>
+                <td><span data-id="id.s7r3c1">Output: <strong>Artefak + kontribusi pengetahuan</strong></span></td>
+                <td><span data-id="id.s7r3c2">Output: Karya/produk jadi</span></td>
+              </tr>
+              <tr>
+                <td><span data-id="id.s7r4c1">Validasi: <strong>Wajib</strong> (uji user, expert review)</span></td>
+                <td><span data-id="id.s7r4c2">Validasi: Tidak wajib</span></td>
+              </tr>
+              <tr>
+                <td><span data-id="id.s7r5c1">"Apa yang dipelajari dari proses ini?"</span></td>
+                <td><span data-id="id.s7r5c2">"Jadi atau tidak?"</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5 Phases -->
+        <div class="anim">
+          <div style="font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--blue); margin-bottom: 16px;"><span data-id="id.s7phasetitle">5 Fase DSR yang Diterapkan</span></div>
+          <div class="dsr-phases">
+            <div class="dsr-phase">
+              <div class="dsr-phase-num">1</div>
+              <div>
+                <div class="dsr-phase-title"><span data-id="id.s7ph1title">Identifikasi Masalah</span></div>
+                <div class="dsr-phase-desc"><span data-id="id.s7ph1desc">DIWO masih dilihat dari perspektif Eropa. Bagaimana dari Gotong Royong?</span></div>
+              </div>
+            </div>
+            <div class="dsr-phase">
+              <div class="dsr-phase-num">2</div>
+              <div>
+                <div class="dsr-phase-title"><span data-id="id.s7ph2title">Memahami Konteks</span></div>
+                <div class="dsr-phase-desc"><span data-id="id.s7ph2desc">Pemetaan praktisi lintas disiplin. Studi literatur DIWO & Gotong Royong.</span></div>
+              </div>
+            </div>
+            <div class="dsr-phase">
+              <div class="dsr-phase-num">3</div>
+              <div>
+                <div class="dsr-phase-title"><span data-id="id.s7ph3title">Merancang Artefak</span></div>
+                <div class="dsr-phase-desc"><span data-id="id.s7ph3desc">Penciptaan web app "Font Object" — terinspirasi dari "Found Object".</span></div>
+              </div>
+            </div>
+            <div class="dsr-phase">
+              <div class="dsr-phase-num">4</div>
+              <div>
+                <div class="dsr-phase-title"><span data-id="id.s7ph4title">Uji & Validasi</span></div>
+                <div class="dsr-phase-desc"><span data-id="id.s7ph4desc">Workshop DIWO × Gotong Royong dengan partisipan lintas disiplin.</span></div>
+              </div>
+            </div>
+            <div class="dsr-phase">
+              <div class="dsr-phase-num">5</div>
+              <div>
+                <div class="dsr-phase-title"><span data-id="id.s7ph5title">Refleksi & Kontribusi</span></div>
+                <div class="dsr-phase-desc"><span data-id="id.s7ph5desc">Bagaimana Gotong Royong memperkaya pemahaman DIWO? Kontribusi ilmiah.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 8 — TIMELINE
+  ═══════════════════════════════════════════ -->
+  <section class="slide" id="s8">
+    <div class="slide-inner" style="padding-top: 80px;">
+      <span class="label anim"><span data-id="id.s8label">08 — Linimasa Penelitian</span></span>
+      <h2 class="mega anim" style="font-size: clamp(1.4rem, 2.8vw, 2.2rem); margin-bottom: 8px;">
+        <span data-id="id.s8title">Terintegrasi dengan <span class="blue">kurikulum 3 semester</span><br>S2 Desain ITS</span>
       </h2>
       <div class="tl-split">
         <div class="timeline anim">
           <div class="tl-item tl-1">
-            <div class="tl-sem">Semester 1 & 2 — Fase Pengembangan</div>
-            <div class="tl-title">Studi Literatur & Purwarupa Awal</div>
-            <div class="tl-desc">Studi literatur pedagogi desain, pengembangan dan optimalisasi fitur interaktif pada
-              web app "Font Object" termasuk fitur <em>shared canvas</em>.</div>
-            <div class="tl-mk">Penciptaan Karya</div>
+            <div class="tl-sem"><span data-id="id.s8sem1">Semester 1 — Fase 1 & 2</span></div>
+            <div class="tl-title"><span data-id="id.s8sem1title">Identifikasi Masalah & Studi Literatur</span></div>
+            <div class="tl-desc"><span data-id="id.s8sem1desc">Identifikasi masalah, studi literatur DIWO & Gotong Royong, penentuan konsep web app "Font Object" sebagai artefak penciptaan.</span></div>
+            <div class="tl-mk"><span data-id="id.s8sem1mk">Penciptaan Karya</span></div>
           </div>
           <div class="tl-item tl-2">
-            <div class="tl-sem">Semester 3 — Fase Eksperimen & Analisis</div>
-            <div class="tl-title">Workshop DIWO & Publikasi Ilmiah</div>
-            <div class="tl-desc">Pelaksanaan lokakarya eksperimental dengan partisipan non-desainer. Analisis data interaksi visual dan penyusunan argumen saintifik untuk publikasi.</div>
-            <div class="tl-mk">Proposal Karya & Publikasi Karya</div>
+            <div class="tl-sem"><span data-id="id.s8sem2">Semester 2 — Fase 3 & 4</span></div>
+            <div class="tl-title"><span data-id="id.s8sem2title">Pengembangan Artefak & Workshop</span></div>
+            <div class="tl-desc"><span data-id="id.s8sem2desc">Pengembangan web app "Font Object", pelaksanaan workshop DIWO × Gotong Royong dengan partisipan lintas disiplin, uji & validasi.</span></div>
+            <div class="tl-mk"><span data-id="id.s8sem2mk">Proposal Karya & Publikasi</span></div>
           </div>
           <div class="tl-item tl-3">
-            <div class="tl-sem">Semester 4 — Fase Finalisasi</div>
-            <div class="tl-title">Penyempurnaan & Pameran Karya</div>
-            <div class="tl-desc">Finalisasi purwarupa aplikasi fungsional. Penyelenggaraan pameran karya kolaboratif
-              sebagai pertanggungjawaban akademis.</div>
-            <div class="tl-mk">Proyek Karya Akhir</div>
+            <div class="tl-sem"><span data-id="id.s8sem3">Semester 3 — Fase 5</span></div>
+            <div class="tl-title"><span data-id="id.s8sem3title">Refleksi & Kontribusi Pengetahuan</span></div>
+            <div class="tl-desc"><span data-id="id.s8sem3desc">Refleksi, finalisasi artefak, pameran karya kolaboratif, penulisan publikasi dan kontribusi pengetahuan.</span></div>
+            <div class="tl-mk"><span data-id="id.s8sem3mk">Proyek Karya Akhir</span></div>
           </div>
         </div>
         <div class="anim">
           <div class="luaran-card">
-            <h3>Target Luaran</h3>
+            <h3><span data-id="id.s8luarantitle">Target Luaran</span></h3>
             <div class="luaran-item">
               <span class="li-icon">01</span>
               <div>
-                <h4>Purwarupa Fungsional</h4>
-                <p>Aplikasi "Font Object" yang teruji dan siap pakai.</p>
+                <h4><span data-id="id.s8l1title">Artefak Fungsional</span></h4>
+                <p><span data-id="id.s8l1desc">Web app "Font Object" yang teruji — artefak + kontribusi pengetahuan.</span></p>
               </div>
             </div>
             <div class="luaran-item">
               <span class="li-icon">02</span>
               <div>
-                <h4>Publikasi Ilmiah</h4>
-                <p>Artikel jurnal/prosiding sebagai kontribusi akademis.</p>
+                <h4><span data-id="id.s8l2title">Publikasi Ilmiah</span></h4>
+                <p><span data-id="id.s8l2desc">Artikel jurnal/prosiding sebagai kontribusi akademis.</span></p>
               </div>
             </div>
             <div class="luaran-item">
               <span class="li-icon">03</span>
               <div>
-                <h4>Pameran Karya</h4>
-                <p>Hasil rancang huruf komunal sebagai hilirisasi inovasi.</p>
+                <h4><span data-id="id.s8l3title">Pameran Karya</span></h4>
+                <p><span data-id="id.s8l3desc">Hasil rancang huruf kolaboratif sebagai hilirisasi inovasi.</span></p>
               </div>
             </div>
             <div class="luaran-footer">
-              <div class="lf-label">Jalur Tesis</div>
-              <div class="lf-value">Project-Based</div>
+              <div class="lf-label"><span data-id="id.s8jalur">Jalur Tesis</span></div>
+              <div class="lf-value">Project-Based / DSR</div>
             </div>
           </div>
         </div>
@@ -1815,9 +1916,46 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
-       SLIDE 7 — TERIMA KASIH
+       SLIDE 9 — SUMBER & RUJUKAN
   ═══════════════════════════════════════════ -->
-  <section class="slide" id="s7">
+  <section class="slide" id="s9">
+    <div class="slide-inner" style="padding-top: 80px;">
+      <span class="label anim"><span data-id="id.s9label">09 — Sumber & Rujukan</span></span>
+      <h2 class="mega anim" style="font-size: clamp(1.4rem, 2.8vw, 2.2rem); margin-bottom: 32px;">
+        <span data-id="id.s9title">Referensi Utama <span class="blue">Penelitian</span></span>
+      </h2>
+      
+      <div class="anim" style="display: flex; flex-direction: column; gap: 20px; max-width: 900px;">
+        <div style="padding-bottom: 16px; border-bottom: 1px solid var(--border-row);">
+          <p class="body-text" style="font-size: 0.95rem; margin-bottom: 8px;"><span data-id="id.ref1"><strong><a href="https://marcgarrett.org/cv/" target="_blank" style="color: var(--blue); text-decoration: none;">Marc Garrett</a> (2014)</strong> — <em>DIWO: Artistic Co-Creation as a Decentralized Method of Peer Empowerment in Today's Multitude</em>.</span></p>
+          <a href="https://marcgarrett.org/2014/02/12/diwo-do-it-with-others-artistic-co-creation-as-a-decentralized-method-of-peer-empowerment-in-todays-multitude/" target="_blank" style="font-size: 0.75rem; color: var(--white-muted); font-family: var(--font-display); letter-spacing: 0.05em; text-decoration: underline;">Tautan Publikasi</a>
+        </div>
+        
+        <div style="padding-bottom: 16px; border-bottom: 1px solid var(--border-row);">
+          <p class="body-text" style="font-size: 0.95rem; margin-bottom: 8px;"><span data-id="id.ref2"><strong><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: var(--blue); text-decoration: none;">Grace Samboh</a> (2014)</strong> — <em>Gotong Royong Art</em> dalam buku HackteriaLab 2014 Yogyakarta.</span></p>
+          <a href="https://www.hackteria.org/wordpress/wp-content/uploads/2015/09/GotongRoyong_HLab14book-Sep10-Pages-90-91-92-93-94-95-98.pdf" target="_blank" style="font-size: 0.75rem; color: var(--white-muted); font-family: var(--font-display); letter-spacing: 0.05em; text-decoration: underline;">Tautan Dokumen PDF</a>
+        </div>
+        
+        <div style="padding-bottom: 16px; border-bottom: 1px solid var(--border-row);">
+          <p class="body-text" style="font-size: 0.95rem; margin-bottom: 8px;"><span data-id="id.ref3"><strong><a href="https://id.wikipedia.org/wiki/Clifford_Geertz" target="_blank" style="color: var(--blue); text-decoration: none;">Clifford Geertz</a> (1983)</strong> — <em><a href="https://indahwidiastuti911.wordpress.com/wp-content/uploads/2012/05/geertz_clifford_local_knowledge_further_essays_in_interpretive_anthropology__1983.pdf" target="_blank" style="color: inherit; text-decoration: underline;">Local Knowledge: Further Essays in Interpretive Anthropology</a></em>.</span></p>
+        </div>
+        
+        <div style="padding-bottom: 16px; border-bottom: 1px solid var(--border-row);">
+          <p class="body-text" style="font-size: 0.95rem; margin-bottom: 8px;"><span data-id="id.ref4"><strong><a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--blue); text-decoration: none;">Dr. Marc R. Dusseiller</a></strong> — Hackteria. Dialog personal (September 2026).</span></p>
+          <a href="mailto:marc@dusseiller.ch" target="_blank" style="font-size: 0.75rem; color: var(--white-muted); font-family: var(--font-display); letter-spacing: 0.05em; text-decoration: underline;">Email Marc Dusseiller</a>
+        </div>
+        
+        <div style="padding-bottom: 16px; border-bottom: 1px solid var(--border-row);">
+          <p class="body-text" style="font-size: 0.95rem; margin-bottom: 8px;"><span data-id="id.ref5"><strong><a href="https://en.wikipedia.org/wiki/Vijay_Vaishnavi" target="_blank" style="color: var(--blue); text-decoration: none;">Vaishnavi</a> & <a href="https://www.linkedin.com/in/william%C2%A0-kuechler-aab2035/" target="_blank" style="color: var(--blue); text-decoration: none;">Kuechler</a> (2015)</strong> — <em><a href="Vijay K. Vaishnavi, William, Jr. Kuechler - Design Science Research Methods and Patterns_ Innovating Information and Communication Technology (2015, CRC Press).pdf" target="_blank" style="color: inherit; text-decoration: underline;">Design Science Research Methods and Patterns</a></em>.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 10 — TERIMA KASIH
+  ═══════════════════════════════════════════ -->
+  <section class="slide" id="s10">
     <div class="slide-inner"
       style="text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
       <h2 class="mega anim dyn-font"
@@ -1825,9 +1963,16 @@
         Font Object
       </h2>
       <h2 class="mega anim" style="font-size: clamp(3rem, 6vw, 6rem); margin-bottom: 20px;">
-        Terima Kasih
+        <span data-id="id.s9thanks">Terima Kasih</span>
       </h2>
-      <p class="body-text anim" style="margin: 0 auto;">Ariel Muhammad Zeian — Magister Desain ITS</p>
+      <p class="body-text anim" style="margin: 0 auto;"><span data-id="id.s9author">Ariel Muhammad Zeian (6028261012) — Magister Desain ITS</span></p>
+      
+      <div class="anim" style="margin-top: 40px;">
+        <button onclick="window.print()" style="background: transparent; border: 1px solid var(--blue); color: var(--blue); padding: 12px 24px; border-radius: 8px; font-family: var(--font-display); letter-spacing: 0.05em; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; font-size: 0.9rem;" onmouseover="this.style.background='var(--blue-ghost)'" onmouseout="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span data-id="id.s10download">Simpan sebagai PDF</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1835,7 +1980,7 @@
        JAVASCRIPT
   ═══════════════════════════════════════════ -->
   <script>
-    const T = 8;
+    const T = 11;
     let c = 0;
     const slides = document.querySelectorAll('.slide');
     const nbs = Array.from({ length: T }, (_, i) => document.getElementById('nb' + i));
@@ -1843,24 +1988,31 @@
     const ctr = document.getElementById('counter');
     const hint = document.getElementById('hint');
 
+    // Check if mobile
+    const isMobile = window.innerWidth <= 900;
+
     function go(n) {
+      if (isMobile) {
+        // In mobile mode, scroll to the slide
+        const target = document.getElementById('s' + n);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
       if (n < 0 || n >= T || n === c) return;
-      // Reset anims on leaving slide
       slides[c].querySelectorAll('.anim').forEach(el => {
         el.style.animation = 'none';
         void el.offsetHeight;
         el.style.animation = '';
       });
       slides[c].classList.remove('active');
-      nbs[c].classList.remove('active');
+      if (nbs[c]) nbs[c].classList.remove('active');
 
       c = n;
       slides[c].classList.add('active');
-      nbs[c].classList.add('active');
+      if (nbs[c]) nbs[c].classList.add('active');
       prog.style.width = ((c + 1) / T * 100) + '%';
       ctr.textContent = String(c + 1).padStart(2, '0') + ' — ' + String(T).padStart(2, '0');
 
-      // Re-trigger anims
       slides[c].querySelectorAll('.anim').forEach((el, i) => {
         el.style.opacity = '0';
         el.style.animation = 'none';
@@ -1869,6 +2021,7 @@
       });
       hint.classList.add('hide');
     }
+
     function next() { go(c + 1); }
     function prev() { go(c - 1); }
 
@@ -1885,19 +2038,19 @@
           console.log(`Error attempting to enable fullscreen: ${err.message}`);
         });
       } else {
-        if (document.exitFullscreen) {
-          document.exitFullscreen();
-        }
+        if (document.exitFullscreen) document.exitFullscreen();
       }
     }
 
     // Touch
     let tx = 0;
-    document.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; });
-    document.addEventListener('touchend', e => {
-      const d = tx - e.changedTouches[0].screenX;
-      if (Math.abs(d) > 50) d > 0 ? next() : prev();
-    });
+    if (!isMobile) {
+      document.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; });
+      document.addEventListener('touchend', e => {
+        const d = tx - e.changedTouches[0].screenX;
+        if (Math.abs(d) > 50) d > 0 ? next() : prev();
+      });
+    }
 
     // Dynamic Font Object Title
     const fonts = ['Space Grotesk', 'Inter', 'serif', 'monospace', 'cursive'];
@@ -1947,26 +2100,218 @@
     }
 
     function pauseVos() { clearInterval(vosInterval); }
-    function resumeVos() {
-      clearInterval(vosInterval);
-      vosInterval = setInterval(cycleVos, 2500);
-    }
+    function resumeVos() { clearInterval(vosInterval); vosInterval = setInterval(cycleVos, 2500); }
 
     const vosWrap = document.getElementById('vos');
     const refTabs = document.getElementById('vtabs');
-    if (vosWrap) {
-      vosWrap.addEventListener('mouseenter', pauseVos);
-      vosWrap.addEventListener('mouseleave', resumeVos);
-    }
-    if (refTabs) {
-      refTabs.addEventListener('mouseenter', pauseVos);
-      refTabs.addEventListener('mouseleave', resumeVos);
+    if (vosWrap) { vosWrap.addEventListener('mouseenter', pauseVos); vosWrap.addEventListener('mouseleave', resumeVos); }
+    if (refTabs) { refTabs.addEventListener('mouseenter', pauseVos); refTabs.addEventListener('mouseleave', resumeVos); }
+
+    // ═══════════════════════════════════════
+    // ARAI PHOTO SLIDESHOW
+    // ═══════════════════════════════════════
+    const araiSlideshow = document.getElementById('araiSlideshow');
+    const araiImgs = araiSlideshow ? araiSlideshow.querySelectorAll('img') : [];
+    const araiDotsContainer = document.getElementById('araiDots');
+    let araiIdx = 0;
+    let araiPaused = false;
+
+    // Create dots
+    if (araiDotsContainer) {
+      araiImgs.forEach((_, i) => {
+        const dot = document.createElement('span');
+        if (i === 0) dot.classList.add('on');
+        dot.addEventListener('click', () => setArai(i));
+        araiDotsContainer.appendChild(dot);
+      });
     }
 
-    // Init first slide anims
-    slides[0].querySelectorAll('.anim').forEach((el, i) => {
-      el.style.animation = `fadeUp 0.8s var(--ease) forwards ${0.15 + i * 0.18}s`;
-    });
+    function cycleArai() {
+      if (araiPaused) return;
+      araiImgs[araiIdx].classList.remove('on');
+      if (araiDotsContainer) araiDotsContainer.children[araiIdx].classList.remove('on');
+      araiIdx = (araiIdx + 1) % araiImgs.length;
+      araiImgs[araiIdx].classList.add('on');
+      if (araiDotsContainer) araiDotsContainer.children[araiIdx].classList.add('on');
+    }
+
+    function setArai(index) {
+      araiImgs[araiIdx].classList.remove('on');
+      if (araiDotsContainer) araiDotsContainer.children[araiIdx].classList.remove('on');
+      araiIdx = index;
+      araiImgs[araiIdx].classList.add('on');
+      if (araiDotsContainer) araiDotsContainer.children[araiIdx].classList.add('on');
+    }
+
+    let araiInterval = setInterval(cycleArai, 3000);
+
+    if (araiSlideshow) {
+      araiSlideshow.addEventListener('mouseenter', () => { araiPaused = true; });
+      araiSlideshow.addEventListener('mouseleave', () => { araiPaused = false; });
+    }
+
+    // ═══════════════════════════════════════
+    // LANGUAGE TOGGLE (ID/EN)
+    // ═══════════════════════════════════════
+    let currentLang = 'id';
+    const translations = {
+      // Title mapping
+      'id.title': { id: 'Metode <span class="blue">DIWO</span> dalam<br>Perspektif <span class="blue">Gotong Royong</span><br>di Indonesia pada Penciptaan<br>Aplikasi <span class="blue">Font Kolaboratif</span>', en: 'The <span class="blue">DIWO</span> Method through<br>the Perspective of <span class="blue">Gotong Royong</span><br>in Indonesia in the Creation of<br>a <span class="blue">Collaborative Font</span> Application' },
+      
+      // Slide 0
+      'id.proposal': { id: 'Proposal Tesis — Magister Desain ITS', en: 'Thesis Proposal — Master of Design ITS' },
+      'id.author': { id: 'Ariel Muhammad Zeian (6028261012)', en: 'Ariel Muhammad Zeian (6028261012)' },
+      'id.subtitle': { id: 'Menyelidiki metode DIWO melalui lensa kearifan lokal Indonesia — Gotong Royong — dalam penciptaan web app "Font Object" sebagai artefak kolaboratif lintas disiplin.', en: 'Investigating the DIWO method through the lens of Indonesian local wisdom — Gotong Royong — in creating the "Font Object" web app as a cross-disciplinary collaborative artifact.' },
+      'id.tag1': { id: 'DIWO × Gotong Royong', en: 'DIWO × Gotong Royong' },
+      'id.tag2': { id: 'Font Kolaboratif', en: 'Collaborative Font' },
+      'id.tag3': { id: 'Penciptaan Karya', en: 'Artistic Creation' },
+      // Slide 1
+      'id.s1label': { id: '01 — Latar Belakang', en: '01 — Background' },
+      'id.s1p1': { id: 'DIWO sekiranya muncul di Eropa sekitar tahun 2010-an sebagai metode ko-kreasi artistik yang desentralistik. Namun, perspektif DIWO masih didominasi pandangan Eropa/Barat.', en: 'DIWO presumably emerged in Europe around the 2010s as a decentralized artistic co-creation method. However, the DIWO perspective is still dominated by European/Western viewpoints.' },
+      'id.s1p2': { id: 'Setelah saya menjalani residensi <strong>DIWO CoLabs di Chiang Mai</strong> yang diselenggarakan oleh <strong>Hackteria</strong>, diskusi saya dengan <strong><a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Dr. Marc R. Dusseiller</a></strong> memunculkan pertanyaan kritis: bagaimana jika DIWO dilihat dari perspektif lokal Indonesia?', en: 'After my residency at <strong>DIWO CoLabs in Chiang Mai</strong> organized by <strong>Hackteria</strong>, my discussion with <strong><a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Dr. Marc R. Dusseiller</a></strong> raised a critical question: what if DIWO is viewed from an Indonesian local perspective?' },
+      'id.s1quote': { id: '"Especially through your lens from Pasuruan and not from Europe."', en: '"Especially through your lens from Pasuruan and not from Europe."' },
+      'id.s1ref': { id: 'SUMBER RUJUKAN:', en: 'REFERENCE:' },
+      'id.s1photolabel': { id: 'Dokumentasi Residensi', en: 'Residency Documentation' },
+      // Slide 2
+      'id.s2label': { id: '02 — Konteks Pendekatan', en: '02 — Contextual Approach' },
+      'id.s2p1': { id: 'Dalam percakapan saya dengan <a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Dr. Marc Dusseiller</a>, ia menyampaikan bahwa makna "Others" dalam DIWO telah meluas jauh melampaui batas disiplin:', en: 'In my conversation with <a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Dr. Marc Dusseiller</a>, he conveyed that the meaning of "Others" in DIWO has expanded far beyond disciplinary boundaries:' },
+      'id.s2p2': { id: '<strong><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Grace Samboh</a></strong> dalam <a href="https://www.hackteria.org/wordpress/wp-content/uploads/2015/09/GotongRoyong_HLab14book-Sep10-Pages-90-91-92-93-94-95-98.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">esainya</a> menjelaskan: <strong>Gotong Royong bukan genre, melainkan metode</strong> — sebuah pendekatan atau rangkaian proses yang tidak harus segera berakhir. Gotong Royong memiliki <strong>struktur organik</strong> dan menekankan <strong>ide bersama</strong>, bukan peran individu.', en: '<strong><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">Grace Samboh</a></strong> explains in her <a href="https://www.hackteria.org/wordpress/wp-content/uploads/2015/09/GotongRoyong_HLab14book-Sep10-Pages-90-91-92-93-94-95-98.pdf" target="_blank" style="color: var(--white); text-decoration: underline; text-decoration-color: var(--blue);">essay</a>: <strong>Gotong Royong is not a genre, but a method</strong> — an approach or series of processes that do not need to end immediately. Gotong Royong has an <strong>organic structure</strong> and emphasizes <strong>shared ideas</strong>, not individual roles.' },
+      'id.s2ref': { id: 'SUMBER RUJUKAN:', en: 'REFERENCES:' },
+      'id.s2titiktemu': { id: 'KOLABORASI LIYAN', en: 'COLLABORATION OF THE OTHER' },
+      'id.s2titiktemudesc': { id: 'Non-hierarkis · Tidak antroposentrik · Ekosistem partisipatif setara', en: 'Non-hierarchical · Non-anthropocentric · Equal participatory ecosystem' },
+      'id.s2gr1': { id: 'Ide Bersama', en: 'Shared Ideas' },
+      'id.s2gr2': { id: 'Struktur Organik', en: 'Organic Structure' },
+      'id.s2gr3': { id: 'Kegunaan Bersama', en: 'Shared Utility' },
+      'id.s2gr4': { id: 'Tidak Antroposentrik', en: 'Non-Anthropocentric' },
+      'id.s2gr5': { id: 'Indigenous Knowledge', en: 'Indigenous Knowledge' },
+      // Slide 3
+      'id.s3label': { id: '03 — Rumusan Masalah', en: '03 — Research Questions' },
+      'id.s3title': { id: 'Fokus riset saya: <span class="blue">DIWO × Gotong Royong</span><br>dalam penciptaan font kolaboratif', en: 'My research focus: <span class="blue">DIWO × Gotong Royong</span><br>in collaborative font creation' },
+      'id.s3q1title': { id: 'Perspektif Lokal pada Metode Global', en: 'Local Perspective on a Global Method' },
+      'id.s3q1desc': { id: 'Bagaimana metode DIWO dapat dipahami dan diterapkan melalui perspektif Gotong Royong sebagai pendekatan kearifan lokal Indonesia dalam penciptaan font kolaboratif?', en: 'How can the DIWO method be understood and applied through the Gotong Royong perspective as an Indonesian local wisdom approach in collaborative font creation?' },
+      'id.s3q1tag': { id: 'Gotong Royong', en: 'Gotong Royong' },
+      'id.s3q2title': { id: 'Dinamika Kolaborasi Lintas Disiplin', en: 'Cross-Disciplinary Collaboration Dynamics' },
+      'id.s3q2desc': { id: 'Bagaimana dinamika kolaborasi lintas disiplin terjadi ketika praktisi dari berbagai latar belakang dikumpulkan untuk membuat font bersama melalui web app "Font Object"?', en: 'How do cross-disciplinary collaboration dynamics unfold when practitioners from various backgrounds are gathered to create a font together through the "Font Object" web app?' },
+      'id.s3q2tag': { id: 'Kolaborasi Liyan', en: 'Otherness Collaboration' },
+      'id.s3q3title': { id: 'Artefak sebagai Instrumen Pengetahuan', en: 'Artifact as Knowledge Instrument' },
+      'id.s3q3desc': { id: 'Bagaimana web app "Font Object" sebagai artefak penciptaan menjadi instrumen penerapan pengetahuan DIWO × Gotong Royong?', en: 'How does the "Font Object" web app as a creation artifact become an instrument for applying DIWO × Gotong Royong knowledge?' },
+      'id.s3q3tag': { id: 'Penciptaan Karya', en: 'Artistic Creation' },
+      // Slide 4
+      'id.s4label': { id: '04 — Purwarupa Aplikasi: Font Object', en: '04 — Application Prototype: Font Object' },
+      'id.s4desc': { id: 'Nama "Font Object" terinspirasi dari istilah <strong>"Found Object"</strong> (<em>objet trouvé</em>) — di mana objek keseharian diangkat menjadi karya seni. Begitu pula, huruf yang dirancang bersama oleh praktisi lintas disiplin menjadi artefak kolaboratif yang memiliki nilai seni dan pengetahuan.', en: 'The name "Font Object" is inspired by the term <strong>"Found Object"</strong> (<em>objet trouvé</em>) — where everyday objects are elevated into works of art. Similarly, typefaces designed collaboratively by cross-disciplinary practitioners become collaborative artifacts with artistic and knowledge value.' },
+      // Slide 5
+      'id.s5label': { id: '05 — Dokumentasi Workshop & Tujuan Penelitian', en: '05 — Workshop Documentation & Research Objectives' },
+      'id.s5photolabel': { id: 'Dokumentasi Workshop', en: 'Workshop Documentation' },
+      'id.s5goaltitle': { id: 'Tiga tujuan utama <span class="blue">penelitian saya</span>', en: 'Three main objectives of <span class="blue">my research</span>' },
+      'id.s5g1title': { id: 'Meriset Pendekatan Lokal', en: 'Researching Local Approach' },
+      'id.s5g1desc': { id: 'Meriset pendekatan lokal (Gotong Royong) pada metode global (DIWO) dalam konteks penciptaan font kolaboratif bersama praktisi lintas disiplin.', en: 'Researching local approach (Gotong Royong) on global method (DIWO) in the context of collaborative font creation with cross-disciplinary practitioners.' },
+      'id.s5g2title': { id: 'Menciptakan Artefak', en: 'Creating Artifact' },
+      'id.s5g2desc': { id: 'Menciptakan web app "Font Object" sebagai artefak yang menerapkan pengetahuan melalui penciptaan (<em>practice-based</em>), terinspirasi dari konsep "Found Object".', en: 'Creating the "Font Object" web app as an artifact that applies knowledge through creation (<em>practice-based</em>), inspired by the "Found Object" concept.' },
+      'id.s5g3title': { id: 'Menganalisis Kolaborasi Liyan', en: 'Analyzing Otherness Collaboration' },
+      'id.s5g3desc': { id: 'Menganalisis dinamika kolaborasi liyan dan interaksi praktisi lintas disiplin dalam penggunaan platform "Font Object" sebagai instrumen pengetahuan.', en: 'Analyzing the dynamics of otherness collaboration and cross-disciplinary practitioner interaction in using the "Font Object" platform as a knowledge instrument.' },
+      // Slide 6
+      'id.s6label': { id: '06 — Referensi & Posisi Riset', en: '06 — References & Research Position' },
+      'id.s6title': { id: '<span class="blue">Research gap</span><br>yang saya isi melalui tesis ini', en: '<span class="blue">Research gap</span><br>that I fill through this thesis' },
+      'id.s6stat1': { id: 'Literatur Global', en: 'Global Literature' },
+      'id.s6stat2': { id: 'Menyinggung Kolaborasi', en: 'Mention Collaboration' },
+      'id.s6stat3': { id: 'Font + DIWO + Gotong Royong', en: 'Font + DIWO + Gotong Royong' },
+      'id.s6p1': { id: '<strong>Saya memetakan 199 jurnal global</strong> yang dikumpulkan melalui perangkat lunak <strong>Publish or Perish</strong>, lalu mengolah visualisasinya dengan <strong>VOSviewer</strong>. Hasilnya menunjukkan publikasi mengenai <em>"font"</em> mayoritas berfokus pada teknis statis. Sangat jarang ditemukan riset yang mengintegrasikan <strong>penciptaan huruf kolaboratif + kearifan lokal</strong>.', en: '<strong>I mapped 199 global journals</strong> collected through <strong>Publish or Perish</strong> software, then processed the visualization with <strong>VOSviewer</strong>. The results show that publications on <em>"font"</em> mostly focus on static technical aspects. Research integrating <strong>collaborative font creation + local wisdom</strong> is extremely rare.' },
+      'id.s6gaptitle': { id: '/ Posisi Tesis Saya', en: '/ My Thesis Position' },
+      'id.s6gapdesc': { id: 'Saya mengisi celah kosong literatur ini dengan pendekatan interdisiplin — menghubungkan <em>DIWO, Gotong Royong,</em> dan <em>Penciptaan Font Kolaboratif melalui Platform Digital</em>.', en: 'I fill this literature gap with an interdisciplinary approach — connecting <em>DIWO, Gotong Royong,</em> and <em>Collaborative Font Creation through Digital Platform</em>.' },
+      // Slide 7
+      'id.s7label': { id: '07 — Metodologi: Design Science Research', en: '07 — Methodology: Design Science Research' },
+      'id.s7title': { id: 'Meneliti <span class="blue">melalui desain</span>,<br>bukan hanya <em>tentang</em> desain', en: 'Researching <span class="blue">through design</span>,<br>not just <em>about</em> design' },
+      'id.s7col2': { id: 'Penciptaan Karya (Biasa)', en: 'Conventional Art Creation' },
+      'id.s7r1c1': { id: 'Titik awal: <strong>Masalah/gap nyata</strong>', en: 'Starting point: <strong>Real problem/gap</strong>' },
+      'id.s7r1c2': { id: 'Titik awal: Ide karya', en: 'Starting point: Art idea' },
+      'id.s7r2c1': { id: 'Fokus: <strong>Problem → Solusi → Validasi</strong>', en: 'Focus: <strong>Problem → Solution → Validation</strong>' },
+      'id.s7r2c2': { id: 'Fokus: Produksi output', en: 'Focus: Output production' },
+      'id.s7r3c1': { id: 'Output: <strong>Artefak + kontribusi pengetahuan</strong>', en: 'Output: <strong>Artifact + knowledge contribution</strong>' },
+      'id.s7r3c2': { id: 'Output: Karya/produk jadi', en: 'Output: Finished work/product' },
+      'id.s7r4c1': { id: 'Validasi: <strong>Wajib</strong> (uji user, expert review)', en: 'Validation: <strong>Required</strong> (user test, expert review)' },
+      'id.s7r4c2': { id: 'Validasi: Tidak wajib', en: 'Validation: Not required' },
+      'id.s7r5c1': { id: '"Apa yang dipelajari dari proses ini?"', en: '"What is learned from this process?"' },
+      'id.s7r5c2': { id: '"Jadi atau tidak?"', en: '"Finished or not?"' },
+      'id.s7phasetitle': { id: '5 Fase DSR yang Diterapkan', en: '5 Applied DSR Phases' },
+      'id.s7ph1title': { id: 'Identifikasi Masalah', en: 'Problem Identification' },
+      'id.s7ph1desc': { id: 'DIWO masih dilihat dari perspektif Eropa. Bagaimana dari Gotong Royong?', en: 'DIWO is still viewed from European perspective. What about from Gotong Royong?' },
+      'id.s7ph2title': { id: 'Memahami Konteks', en: 'Understanding Context' },
+      'id.s7ph2desc': { id: 'Pemetaan praktisi lintas disiplin. Studi literatur DIWO & Gotong Royong.', en: 'Mapping cross-disciplinary practitioners. Literature study of DIWO & Gotong Royong.' },
+      'id.s7ph3title': { id: 'Merancang Artefak', en: 'Designing Artifact' },
+      'id.s7ph3desc': { id: 'Penciptaan web app "Font Object" — terinspirasi dari "Found Object".', en: 'Creating the "Font Object" web app — inspired by "Found Object".' },
+      'id.s7ph4title': { id: 'Uji & Validasi', en: 'Test & Validation' },
+      'id.s7ph4desc': { id: 'Workshop DIWO × Gotong Royong dengan partisipan lintas disiplin.', en: 'DIWO × Gotong Royong workshop with cross-disciplinary participants.' },
+      'id.s7ph5title': { id: 'Refleksi & Kontribusi', en: 'Reflection & Contribution' },
+      'id.s7ph5desc': { id: 'Bagaimana Gotong Royong memperkaya pemahaman DIWO? Kontribusi ilmiah.', en: 'How does Gotong Royong enrich DIWO understanding? Scientific contribution.' },
+      // Slide 8
+      'id.s8label': { id: '08 — Linimasa Penelitian', en: '08 — Research Timeline' },
+      'id.s8title': { id: 'Terintegrasi dengan <span class="blue">kurikulum 3 semester</span><br>S2 Desain ITS', en: 'Integrated with the <span class="blue">3-semester curriculum</span><br>Master of Design ITS' },
+      'id.s8sem1': { id: 'Semester 1 — Fase 1 & 2', en: 'Semester 1 — Phase 1 & 2' },
+      'id.s8sem1title': { id: 'Identifikasi Masalah & Studi Literatur', en: 'Problem Identification & Literature Study' },
+      'id.s8sem1desc': { id: 'Identifikasi masalah, studi literatur DIWO & Gotong Royong, penentuan konsep web app "Font Object" sebagai artefak penciptaan.', en: 'Problem identification, DIWO & Gotong Royong literature study, determining the "Font Object" web app concept as creation artifact.' },
+      'id.s8sem1mk': { id: 'Penciptaan Karya', en: 'Art Creation' },
+      'id.s8sem2': { id: 'Semester 2 — Fase 3 & 4', en: 'Semester 2 — Phase 3 & 4' },
+      'id.s8sem2title': { id: 'Pengembangan Artefak & Workshop', en: 'Artifact Development & Workshop' },
+      'id.s8sem2desc': { id: 'Pengembangan web app "Font Object", pelaksanaan workshop DIWO × Gotong Royong dengan partisipan lintas disiplin, uji & validasi.', en: 'Development of "Font Object" web app, conducting DIWO × Gotong Royong workshop with cross-disciplinary participants, testing & validation.' },
+      'id.s8sem2mk': { id: 'Proposal Karya & Publikasi', en: 'Art Proposal & Publication' },
+      'id.s8sem3': { id: 'Semester 3 — Fase 5', en: 'Semester 3 — Phase 5' },
+      'id.s8sem3title': { id: 'Refleksi & Kontribusi Pengetahuan', en: 'Reflection & Knowledge Contribution' },
+      'id.s8sem3desc': { id: 'Refleksi, finalisasi artefak, pameran karya kolaboratif, penulisan publikasi dan kontribusi pengetahuan.', en: 'Reflection, artifact finalization, collaborative art exhibition, publication writing and knowledge contribution.' },
+      'id.s8sem3mk': { id: 'Proyek Karya Akhir', en: 'Final Art Project' },
+      'id.s8luarantitle': { id: 'Target Luaran', en: 'Expected Outputs' },
+      'id.s8l1title': { id: 'Artefak Fungsional', en: 'Functional Artifact' },
+      'id.s8l1desc': { id: 'Web app "Font Object" yang teruji — artefak + kontribusi pengetahuan.', en: 'Tested "Font Object" web app — artifact + knowledge contribution.' },
+      'id.s8l2title': { id: 'Publikasi Ilmiah', en: 'Scientific Publication' },
+      'id.s8l2desc': { id: 'Artikel jurnal/prosiding sebagai kontribusi akademis.', en: 'Journal article/proceedings as academic contribution.' },
+      'id.s8l3title': { id: 'Pameran Karya', en: 'Art Exhibition' },
+      'id.s8l3desc': { id: 'Hasil rancang huruf kolaboratif sebagai hilirisasi inovasi.', en: 'Collaborative font design results as innovation downstream.' },
+      'id.s8jalur': { id: 'Jalur Tesis', en: 'Thesis Track' },
+      
+      // Slide 9 (References)
+      'id.s9label': { id: '09 — Sumber & Rujukan', en: '09 — Sources & References' },
+      'id.s9title': { id: 'Referensi Utama <span class="blue">Penelitian</span>', en: 'Main <span class="blue">Research</span> References' },
+      'id.ref1': { id: '<strong><a href="https://marcgarrett.org/cv/" target="_blank" style="color: var(--blue); text-decoration: none;">Marc Garrett</a> (2014)</strong> — <em>DIWO: Artistic Co-Creation as a Decentralized Method of Peer Empowerment in Today\'s Multitude</em>.', en: '<strong><a href="https://marcgarrett.org/cv/" target="_blank" style="color: var(--blue); text-decoration: none;">Marc Garrett</a> (2014)</strong> — <em>DIWO: Artistic Co-Creation as a Decentralized Method of Peer Empowerment in Today\'s Multitude</em>.' },
+      'id.ref2': { id: '<strong><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: var(--blue); text-decoration: none;">Grace Samboh</a> (2014)</strong> — <em>Gotong Royong Art</em> dalam buku HackteriaLab 2014 Yogyakarta.', en: '<strong><a href="https://curatorsintl.org/collaborators/5722-grace-samboh" target="_blank" style="color: var(--blue); text-decoration: none;">Grace Samboh</a> (2014)</strong> — <em>Gotong Royong Art</em> in HackteriaLab 2014 Yogyakarta book.' },
+      'id.ref3': { id: '<strong><a href="https://id.wikipedia.org/wiki/Clifford_Geertz" target="_blank" style="color: var(--blue); text-decoration: none;">Clifford Geertz</a> (1983)</strong> — <em><a href="https://indahwidiastuti911.wordpress.com/wp-content/uploads/2012/05/geertz_clifford_local_knowledge_further_essays_in_interpretive_anthropology__1983.pdf" target="_blank" style="color: inherit; text-decoration: underline;">Local Knowledge: Further Essays in Interpretive Anthropology</a></em>.', en: '<strong><a href="https://id.wikipedia.org/wiki/Clifford_Geertz" target="_blank" style="color: var(--blue); text-decoration: none;">Clifford Geertz</a> (1983)</strong> — <em><a href="https://indahwidiastuti911.wordpress.com/wp-content/uploads/2012/05/geertz_clifford_local_knowledge_further_essays_in_interpretive_anthropology__1983.pdf" target="_blank" style="color: inherit; text-decoration: underline;">Local Knowledge: Further Essays in Interpretive Anthropology</a></em>.' },
+      'id.ref4': { id: '<strong><a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--blue); text-decoration: none;">Dr. Marc R. Dusseiller</a></strong> — Hackteria. Dialog personal (September 2026).', en: '<strong><a href="http://www.dusseiller.ch/cv/short_bio_dusseiller15.pdf" target="_blank" style="color: var(--blue); text-decoration: none;">Dr. Marc R. Dusseiller</a></strong> — Hackteria. Personal dialogue (September 2026).' },
+      'id.ref5': { id: '<strong><a href="https://en.wikipedia.org/wiki/Vijay_Vaishnavi" target="_blank" style="color: var(--blue); text-decoration: none;">Vaishnavi</a> & <a href="https://www.linkedin.com/in/william%C2%A0-kuechler-aab2035/" target="_blank" style="color: var(--blue); text-decoration: none;">Kuechler</a> (2015)</strong> — <em><a href="Vijay K. Vaishnavi, William, Jr. Kuechler - Design Science Research Methods and Patterns_ Innovating Information and Communication Technology (2015, CRC Press).pdf" target="_blank" style="color: inherit; text-decoration: underline;">Design Science Research Methods and Patterns</a></em>.', en: '<strong><a href="https://en.wikipedia.org/wiki/Vijay_Vaishnavi" target="_blank" style="color: var(--blue); text-decoration: none;">Vaishnavi</a> & <a href="https://www.linkedin.com/in/william%C2%A0-kuechler-aab2035/" target="_blank" style="color: var(--blue); text-decoration: none;">Kuechler</a> (2015)</strong> — <em><a href="Vijay K. Vaishnavi, William, Jr. Kuechler - Design Science Research Methods and Patterns_ Innovating Information and Communication Technology (2015, CRC Press).pdf" target="_blank" style="color: inherit; text-decoration: underline;">Design Science Research Methods and Patterns</a></em>.' },
+      
+      // Slide 10
+      'id.s9thanks': { id: 'Terima Kasih', en: 'Thank You' },
+      'id.s9author': { id: 'Ariel Muhammad Zeian (6028261012) — Magister Desain ITS', en: 'Ariel Muhammad Zeian (6028261012) — Master of Design ITS' },
+      'id.s10download': { id: 'Simpan sebagai PDF', en: 'Save as PDF' },
+    };
+
+    function toggleLang() {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      document.getElementById('langToggle').textContent = currentLang === 'id' ? 'EN' : 'ID';
+      document.documentElement.lang = currentLang;
+
+      Object.keys(translations).forEach(key => {
+        const el = document.querySelector(`[data-id="${key}"]`);
+        if (el && translations[key][currentLang]) {
+          el.innerHTML = translations[key][currentLang];
+        }
+      });
+
+      // Re-init dynamic font after language change for title elements
+      document.querySelectorAll('.dyn-font').forEach(el => {
+        const text = el.innerText;
+        el.innerHTML = '';
+        for (let char of text) {
+          let span = document.createElement('span');
+          span.innerText = char;
+          el.appendChild(span);
+        }
+      });
+    }
+
+    // Init first slide anims (desktop only)
+    if (!isMobile) {
+      slides[0].querySelectorAll('.anim').forEach((el, i) => {
+        el.style.animation = `fadeUp 0.8s var(--ease) forwards ${0.15 + i * 0.18}s`;
+      });
+    }
   </script>
 </body>
 
